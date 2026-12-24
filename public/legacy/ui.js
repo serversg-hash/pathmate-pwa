@@ -902,37 +902,29 @@ window.toggleVoiceNav=function(ev){
   if(!voiceNavOn){try{Android.stopSpeak()}catch(e){}}
   updateVoiceToggleUI();
   toast(voiceNavOn?'Voice navigation ON':'Voice navigation band');
-  if(voiceNavOn)speakNav('Voice navigation on hai',null,true);
+  if(voiceNavOn)speakNav('Voice navigation is on',null,true);
 };
-// Roman Urdu number words — TTS digits ko aksar English mein parh deta hai,
-// is liye faasla lafzon mein bolte hain (102 m -> "ek sau meter").
-var URDU_NUM=['sifar','ek','do','teen','chaar','paanch','chhe','saat','aath','nau','dus',
- 'gyarah','barah','terah','chaudah','pandrah','solah','satrah','atharah','unnees','bees',
- 'ikkees','baees','taees','chaubees','pachchees','chhabbees','sattaees','athaaees','untees','tees',
- 'iktees','battees','taintees','chauntees','paintees','chhattees','saintees','arhttees','untaalees','chaalees',
- 'iktaalees','bayaalees','taintaalees','chavaalees','paintaalees','chhiyaalees','saintalees','arhtalees','unchaas','pachaas',
- 'ikyavan','baavan','tirpan','chauvan','pachpan','chhappan','sattaavan','athaavan','unsath','saath',
- 'iksath','baasath','tirsath','chaunsath','painsath','chhiyaasath','sarsath','arsath','unhattar','sattar',
- 'ikhattar','bahattar','tihattar','chauhattar','pachhattar','chhihattar','sathattar','athhattar','unaasi','assi',
- 'ikyaasi','bayaasi','tiraasi','chauraasi','pachaasi','chhiyaasi','sattaasi','athaasi','nawaasi','navve',
- 'ikyaanve','baanve','tiraanve','chauraanve','pachaanve','chhiyaanve','sattaanve','athaanve','ninyaanve'];
+// English number words for spoken navigation directions.
+var EN_ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+var EN_TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 function numWords(n){
   n=Math.round(n);
   if(n<0)return 'minus '+numWords(-n);
-  if(n<100)return URDU_NUM[n];
-  if(n<1000){var h=Math.floor(n/100),r=n%100;return URDU_NUM[h]+' sau'+(r?' '+URDU_NUM[r]:'')}
+  if(n<20)return EN_ONES[n];
+  if(n<100)return EN_TENS[Math.floor(n/10)]+(n%10?' '+EN_ONES[n%10]:'');
+  if(n<1000){var h=Math.floor(n/100),r=n%100;return EN_ONES[h]+' hundred'+(r?' '+numWords(r):'')}
   var t=Math.floor(n/1000),r2=n%1000;
-  return numWords(t)+' hazaar'+(r2?' '+numWords(r2):'');
+  return numWords(t)+' thousand'+(r2?' '+numWords(r2):'');
 }
 function distWords(m){
   if(m<950){
     var r=m>=100?Math.round(m/10)*10:Math.round(m/5)*5;
     if(r<5)r=5;
-    return numWords(r)+' meter';
+    return numWords(r)+' meters';
   }
   var km=m/1000,whole=Math.floor(km),dec=Math.round((km-whole)*10);
   if(dec===10){whole++;dec=0}
-  return numWords(whole)+(dec?' asharia '+URDU_NUM[dec]:'')+' kilometer';
+  return numWords(whole)+(dec?' point '+EN_ONES[dec]:'')+' kilometers';
 }
 function speakNav(text,key,force){
   if(!voiceNavOn&&!force)return;
@@ -1039,6 +1031,25 @@ function instrText(st){
   if(st.type==='fork')return (m.indexOf('left')>=0?'Baayein wala rasta lein':'Daayein wala rasta lein')+road;
   return 'Seedha chalte rahein'+road;
 }
+
+function spokenInstrText(st){
+  if(!st)return 'Follow the route';
+  var road=st.name?(' onto '+st.name):'';
+  var m=st.modifier||'';
+  if(st.type==='arrive')return 'You have arrived';
+  if(st.type==='depart')return 'Start your journey'+road;
+  if(m==='left')return 'Turn left'+road;
+  if(m==='right')return 'Turn right'+road;
+  if(m==='slight left')return 'Keep slightly left'+road;
+  if(m==='slight right')return 'Keep slightly right'+road;
+  if(m==='sharp left')return 'Make a sharp left turn'+road;
+  if(m==='sharp right')return 'Make a sharp right turn'+road;
+  if(m==='uturn')return 'Make a U-turn'+road;
+  if(st.type==='roundabout'||st.type==='rotary')return 'Exit the roundabout'+road;
+  if(st.type==='merge')return 'Merge onto the main road'+road;
+  if(st.type==='fork')return (m.indexOf('left')>=0?'Keep left at the fork':'Keep right at the fork')+road;
+  return 'Continue straight'+road;
+}
 function arrowRot(st){
   if(!st)return 0;
   var m=st.modifier||'';
@@ -1074,7 +1085,7 @@ function enterNavigation(rt){
   },120);
   updateVoiceToggleUI();
   toast('Navigation ON — map aapko follow karega');
-  speakNav('Navigation shuru ho gayi hai. Manzil '+distWords(navTotal)+' door hai.','start');
+  speakNav('Navigation started. Your destination is '+distWords(navTotal)+' away.','start');
 }
 function updateNavigation(lat,lng,bearing,speed){
   if(!navOn||!navRoute||!map)return;
@@ -1110,9 +1121,9 @@ function updateNavigation(lat,lng,bearing,speed){
     // voice: mor se 200m aur 50m pehle hidayat bolo (dedupe step+bucket)
     var distNext=next.along-pr.distAlong;
     if(!navArrived&&next.type!=='depart'&&next.type!=='arrive'){
-      var spoken=instrText(next).replace(' \u2014 ',', ');
-      if(distNext<=70)speakNav(spoken+', '+distWords(distNext)+' baad','step'+nextIdx+'-50');
-      else if(distNext<=220)speakNav(spoken+', '+distWords(distNext)+' baad','step'+nextIdx+'-200');
+      var spoken=spokenInstrText(next);
+      if(distNext<=70)speakNav('In '+distWords(distNext)+', '+spoken.charAt(0).toLowerCase()+spoken.slice(1),'step'+nextIdx+'-50');
+      else if(distNext<=220)speakNav('In '+distWords(distNext)+', '+spoken.charAt(0).toLowerCase()+spoken.slice(1),'step'+nextIdx+'-200');
     }
   }else{
     $('nav-instr').textContent='Manzil qareeb hai';
@@ -1135,7 +1146,7 @@ function updateNavigation(lat,lng,bearing,speed){
     $('nav-arrival-s').textContent=destName+' pohnch gaye hain. Ghar walay ko bata dein?';
     $('nav-arrival').className='show';
     toast('Manzil aa gayi');
-    speakNav('Manzil aa gayi hai. Aap pohnch gaye hain.','arrival');
+    speakNav('You have arrived at your destination.','arrival');
     return;
   }
   // off-route: route se >60m door, 3 updates lagatar
@@ -1157,10 +1168,10 @@ function rerouteNavigation(pos){
       var pr=projectOnRoute(rt.coords,navCum,pos);
       drawNavLines(pr.distAlong,pr.snapped,pr.segIdx);
       toast('Rasta dobara banaya — naye raste par chalein');
-      speakNav('Rasta dobara banaya gaya hai. Naye raste par chalein.',null);
+      speakNav('Route recalculated. Please follow the new route.',null);
       updateNavigation(pos[0],pos[1],null,null);
-    }else{toast('Naya rasta nahi mila — net check karein');speakNav('Naya rasta nahi mila. Internet check karein.',null)}
-  },function(){navRerouting=false;if(navOn){toast('Naya rasta nahi mila — net check karein');speakNav('Naya rasta nahi mila. Internet check karein.',null)}});
+    }else{toast('Naya rasta nahi mila — net check karein');speakNav('Could not find a new route. Please check your internet connection.',null)}
+  },function(){navRerouting=false;if(navOn){toast('Naya rasta nahi mila — net check karein');speakNav('Could not find a new route. Please check your internet connection.',null)}});
 }
 window.toggleNavBars=function(ev){
   if(ev&&ev.target&&(ev.target.id==='nav-end'||ev.target.id==='nav-recenter'))return;

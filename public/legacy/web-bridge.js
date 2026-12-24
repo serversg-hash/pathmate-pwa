@@ -62,10 +62,12 @@
       try {
         speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ur-PK'; u.rate = 0.95;
+        u.lang = 'en-US'; u.rate = 0.95;
         var voices = speechSynthesis.getVoices();
-        var ur = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('ur') === 0; });
-        if (ur) u.voice = ur; else u.lang = 'en-US';
+        var en = voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; })
+          || voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; })
+          || voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
+        if (en) { u.voice = en; u.lang = en.lang; }
         speechSynthesis.speak(u);
       } catch (e) {}
     },

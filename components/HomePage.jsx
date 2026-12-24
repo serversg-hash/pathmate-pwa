@@ -25,7 +25,7 @@ const FEATURES = [
   },
   {
     title: 'Voice navigation',
-    text: 'Screen dekhna mushkil hota hai safar mein. PathMate mor se pehle awaz mein batata hai — "Daayein mudein, do sau meter baad".',
+    text: 'Screen dekhna mushkil hota hai safar mein. PathMate mor se pehle awaz mein batata hai — "In two hundred meters, turn right".',
     icon: <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.5 7.5 0 0 1 0 10" /></>,
   },
   {
@@ -160,7 +160,7 @@ export default function HomePage() {
               </div>
               <div className="pm-phone-voice">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC400" strokeWidth="2" strokeLinecap="round"><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M14.5 9.5a4 4 0 0 1 0 5" /></svg>
-                Daayein mudein, do sau meter baad
+                In two hundred meters, turn right
               </div>
             </div>
           </div>
