@@ -44,8 +44,12 @@ const CHANNELS = [
 
 export default function HomePage() {
   useEffect(() => {
+    document.documentElement.classList.add('pm-scroll');
     document.body.classList.add('pm-scroll');
-    return () => document.body.classList.remove('pm-scroll');
+    return () => {
+      document.documentElement.classList.remove('pm-scroll');
+      document.body.classList.remove('pm-scroll');
+    };
   }, []);
 
   return (
