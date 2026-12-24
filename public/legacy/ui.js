@@ -1882,8 +1882,8 @@ var FEATURES=[
 function buildFeatures(){
   var g=$('feat-grid');if(!g||g.children.length)return;
   g.innerHTML=FEATURES.map(function(f,i){
-    return '<div class="feat-card"><div class="fic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+FEAT_ICONS[f[0]]+'</svg></div>'
-      +'<div class="ft">'+f[1]+'</div><div class="fs">'+f[2]+'</div>'
+    return '<div class="feat-card"><div class="fhead"><div class="fic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+FEAT_ICONS[f[0]]+'</svg></div>'
+      +'<div class="ft">'+f[1]+'</div></div><p class="fs">'+f[2]+'</p>'
       +'<div class="fwhere">Kahan milega: '+f[3]+'</div>'
       +'<button onclick="tryFeature('+i+')">Abhi try karein &#8594;</button></div>';
   }).join('');
