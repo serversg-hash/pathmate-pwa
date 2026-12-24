@@ -84,9 +84,9 @@ export default function LivePage({ params }) {
 
   const loc = data && data.location;
   return (
-    <main style={{ minHeight: '100dvh', background: '#0A1628', color: '#fff', fontFamily: "-apple-system,'Segoe UI',Roboto,Arial,sans-serif", display: 'flex', flexDirection: 'column' }}>
-      <header style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
-        <img src="/logo.png" alt="PathMate" style={{ height: 38 }} />
+    <main className="pm-live-page">
+      <header className="pm-live-head">
+        <img src="/logo.png" alt="PathMate" />
         <div>
           <div style={{ fontWeight: 800, fontSize: 18 }}>Live Location</div>
           <div style={{ color: '#9FB3CC', fontSize: 13 }}>Code {code} · bina login, sab ke liye khula</div>
@@ -96,7 +96,7 @@ export default function LivePage({ params }) {
         </span>
       </header>
 
-      <div ref={mapHost} style={{ flex: 1, minHeight: 380, position: 'relative' }}>
+      <div ref={mapHost} className="pm-live-map">
         {!loc && !error && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9FB3CC', padding: 24, textAlign: 'center' }}>
             Location ka intezaar hai — jese hi tracking se update aayega, map yahan dikhega…
@@ -112,7 +112,7 @@ export default function LivePage({ params }) {
         )}
       </div>
 
-      <section style={{ padding: 20, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 12 }}>
+      <section className="pm-live-stats">
         {[
           ['Kaun', (data && data.name) || '—'],
           ['Aakhri update', ago || '—'],
@@ -127,7 +127,7 @@ export default function LivePage({ params }) {
           </div>
         ))}
       </section>
-      <footer style={{ padding: '0 20px 22px', color: '#6E84A6', fontSize: 13 }}>
+      <footer className="pm-live-foot">
         PathMate — Light at night. Shade by day. Family always with you.
         {data && data.expiresAt ? ' Ye link ' + new Date(data.expiresAt).toLocaleString() + ' tak valid hai.' : ''}
       </footer>
