@@ -57,30 +57,88 @@
     isOnline: function () { return navigator.onLine; },
     getBattery: function () { return batteryPct; },
 
-    // ---- Voice navigation: Web Speech API ----
-    speak: function (text) {
-      try {
-        speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US'; u.rate = 0.95;
-        var voices = speechSynthesis.getVoices();
-        var en = voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; })
-          || voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; })
-          || voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
-        if (en) { u.voice = en; u.lang = en.lang; }
-        speechSynthesis.speak(u);
-      } catch (e) {}
+    // ---- Voice navigation: Web Speech API (v30 fix) ----
+    // Chrome bugs: voices async load hoti hain (getVoices pehle khali),
+    // lambi utterance par synthesis pause ho jati hai (resume interval),
+    // cancel()+speak() foran karne se kabhi khamoshi. Queue tartib se.
+    _voicesReady: false,
+    _speakQueue: [],
+    _speaking: false,
+    _pickVoice: function () {
+      var voices = [];
+      try { voices = speechSynthesis.getVoices() || []; } catch (e) {}
+      return voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; })
+        || voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; })
+        || voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })
+        || null;
     },
-    stopSpeak: function () { try { speechSynthesis.cancel(); } catch (e) {} },
+    _drainSpeak: function () {
+      var self = window.Android;
+      if (self._speaking || !self._speakQueue.length) return;
+      if (!('speechSynthesis' in window)) { self._speakQueue = []; return; }
+      var text = self._speakQueue.shift();
+      self._speaking = true;
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.rate = 0.95; u.volume = 1;
+        var en = self._pickVoice();
+        if (en) { u.voice = en; u.lang = en.lang; }
+        var resumeTimer = setInterval(function () {
+          try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+        }, 5000);
+        var done = function () {
+          clearInterval(resumeTimer);
+          self._speaking = false;
+          self._drainSpeak();
+        };
+        u.onend = done; u.onerror = done;
+        speechSynthesis.resume();
+        speechSynthesis.speak(u);
+      } catch (e) { self._speaking = false; self._drainSpeak(); }
+    },
+    speak: function (text) {
+      if (!text) return;
+      if (!('speechSynthesis' in window)) { toastSafe('Is browser mein voice nahi hai'); return; }
+      var self = window.Android;
+      if (self._speakQueue.length >= 4) self._speakQueue.shift();
+      self._speakQueue.push(String(text));
+      // Voices abhi load nahi huin to onvoiceschanged par drain hoga,
+      // lekin pehli utterance default voice se bhi bol do (khamoshi se behtar)
+      self._drainSpeak();
+    },
+    testVoice: function () {
+      try { localStorage.setItem('pm_voice_nav', '1'); } catch (e) {}
+      window.Android.stopSpeak();
+      window.Android.speak('PathMate voice navigation is working. In two hundred meters, turn right.');
+      var en = window.Android._pickVoice();
+      return JSON.stringify({ ready: !!en, langMissing: !en, volume: 1, maxVolume: 1, enabled: true, web: true });
+    },
+    stopSpeak: function () {
+      window.Android._speakQueue = [];
+      window.Android._speaking = false;
+      try { speechSynthesis.cancel(); } catch (e) {}
+    },
     setVoiceEnabled: function (on) { try { localStorage.setItem('pm_voice_nav', on ? '1' : '0'); } catch (e) {} },
     getVoiceEnabled: function () { try { return localStorage.getItem('pm_voice_nav') !== '0'; } catch (e) { return true; } },
     startVoice: function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { if (window.__voiceCb) window.__voiceCb('', 'Is browser mein voice search nahi hai — naam likh kar search karein', true); return; }
       var rec = new SR();
-      rec.lang = 'ur-PK'; rec.interimResults = false;
-      rec.onresult = function (e) { if (window.__voiceCb) window.__voiceCb(e.results[0][0].transcript, null, true); };
-      rec.onerror = function () { if (window.__voiceCb) window.__voiceCb('', 'Awaz samajh nahi aayi — dobara bolein', true); };
+      rec.lang = 'ur-PK'; rec.interimResults = true; rec.maxAlternatives = 3;
+      rec.onresult = function (e) {
+        var r = e.results[e.results.length - 1];
+        if (window.__voiceCb) window.__voiceCb(r[0].transcript, null, !!r.isFinal);
+      };
+      rec.onerror = function (e) {
+        var msg = 'Awaz samajh nahi aayi — qareeb se dobara bolein';
+        if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) msg = 'Mic permission nahi mili — browser settings se microphone allow karein';
+        else if (e && e.error === 'network') msg = 'Voice search ke liye internet chahiye — net on karke dobara try karein';
+        else if (e && e.error === 'no-speech') msg = 'Koi awaaz nahi suni — mic dabaa kar foran bolein';
+        else if (e && e.error === 'language-not-supported' && rec.lang !== 'en-US') {
+          rec.lang = 'en-US'; try { rec.start(); return; } catch (err) {}
+        }
+        if (window.__voiceCb) window.__voiceCb('', msg, true);
+      };
       rec.start();
     },
 

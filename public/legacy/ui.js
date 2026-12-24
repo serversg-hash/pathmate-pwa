@@ -935,6 +935,28 @@ function speakNav(text,key,force){
   try{if(window.Android&&Android.speak)Android.speak(text)}catch(e){}
 }
 function stopSpeakNav(){try{if(window.Android&&Android.stopSpeak)Android.stopSpeak()}catch(e){}}
+window.testVoiceNav=function(ev){
+  if(ev){ev.stopPropagation();ev.preventDefault()}
+  // Test hamesha bolega — toggle OFF tha to ON ho jayega (native taraf bhi)
+  voiceNavOn=true;
+  try{localStorage.setItem('pm_voice_nav','1')}catch(e){}
+  updateVoiceToggleUI();
+  var status=null;
+  try{if(window.Android&&Android.testVoice)status=Android.testVoice()}catch(e){}
+  if(status){
+    try{var st=JSON.parse(status);
+      if(st.langMissing)toast('English voice data missing hai — Settings se download karein');
+      else if(st.volume===0)toast('Media volume band tha — barha diya hai, test line sunen');
+      else toast('Voice test: English line boli ja rahi hai…');
+    }catch(e){toast('Voice test: English line boli ja rahi hai…')}
+  }else{
+    // Purana bridge / web fallback
+    try{if(window.Android&&Android.setVoiceEnabled)Android.setVoiceEnabled(true)}catch(e){}
+    speakNav('PathMate voice navigation is working. In two hundred meters, turn right.',null,true);
+    toast('Voice test: English line boli ja rahi hai…');
+  }
+};
+
 updateVoiceToggleUI();
 
 // ---------- Navigation mode (v14): sirf route + hum, camera follow ----------
