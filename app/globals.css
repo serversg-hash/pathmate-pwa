@@ -455,3 +455,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .profile-edit{margin:18px 0 6px}
 .profile-edit label{display:block;color:#9FB3CC;font-size:13px;font-weight:700;margin:14px 0 6px}
 .profile-edit .btn{margin-top:16px;width:100%}
+
+/* ===== v33: homepage feature cards — compact + responsive ===== */
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;border:none;min-width:0}
+.pm-card{padding:14px;border:1px solid var(--pm-line);border-radius:14px;min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+.pm-card *{box-sizing:border-box;min-width:0}
+.pm-card-top{margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.pm-card h3{font-size:16px;line-height:1.3;margin:0 0 8px;overflow-wrap:break-word;white-space:normal}
+.pm-card p{font-size:13px;line-height:1.55;overflow-wrap:break-word}
+.pm-card .pm-tag,.pm-card .chip{border-radius:999px;padding:4px 10px;font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:break-word;max-width:100%}
+@media (max-width:639px){.pm-grid{grid-template-columns:1fr}}
+@media (min-width:640px) and (max-width:1023px){.pm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html,body{overflow-x:hidden}
