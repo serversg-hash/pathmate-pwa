@@ -1,18 +1,34 @@
 import { connectDb } from '@/lib/db';
 import { User } from '@/lib/models';
-import { makeOtp, json, err } from '@/lib/auth';
+import { applyOtp, otpCooldownLeftMs, json, err } from '@/lib/auth';
 import { sendOtpEmail } from '@/lib/mailer';
-export const runtime='nodejs';
-export async function POST(req){
-  try{
-    const {email}=await req.json();
+import { rateLimit, parseBody, badJson, isEmail, normEmail, serverError } from '@/lib/api';
+export const runtime = 'nodejs';
+export async function POST(req) {
+  const rl = rateLimit(req, 'auth-forgot', 5, 10 * 60 * 1000);
+  if (rl) return rl;
+  try {
+    const body = await parseBody(req);
+    if (!body) return badJson();
+    const email = normEmail(body.email);
+    if (!isEmail(email)) return err('Sahi email likhein');
     await connectDb();
-    const user=await User.findOne({email:String(email||'').trim().toLowerCase()});
-    if(!user) return err('Is email se account nahi mila',404);
-    const otp=makeOtp();
-    user.otpHash=otp.hash;user.otpExpiresAt=otp.expiresAt;user.otpPurpose='reset';
-    await user.save();
-    await sendOtpEmail(user.email,otp.code,'reset');
-    return json({ok:true,message:'Reset code email par bhej diya hai'});
-  }catch(e){return err(e.message||'Forgot fail',500)}
+    const user = await User.findOne({ email });
+    // Generic jawab hamesha: email registered hai ya nahi, ye leak nahi karte.
+    if (user && otpCooldownLeftMs(user) <= 0) {
+      const code = applyOtp(user, 'reset');
+      await user.save();
+      try {
+        await sendOtpEmail(user.email, code, 'reset');
+      } catch (e) {
+        user.otpLastSentAt = null;
+        await user.save().catch(() => {});
+        console.error('[pathmate-forgot] OTP email fail:', e && e.message);
+        return err('Reset code email nahi bheja ja saka — thodi der baad dobara try karein', 503);
+      }
+    }
+    return json({ ok: true, message: 'Agar is email se account hai to reset code bhej diya gaya hai' });
+  } catch (e) {
+    return serverError(e, 'Forgot fail');
+  }
 }
