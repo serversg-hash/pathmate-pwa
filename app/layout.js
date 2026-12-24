@@ -43,7 +43,10 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0A1628',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFF9EC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A1628' },
+  ],
 };
 
 const JSON_LD = {
@@ -59,8 +62,9 @@ const JSON_LD = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('pm_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()" }} />
         <link rel="stylesheet" href="/legacy/maplibre-gl.css" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </head>

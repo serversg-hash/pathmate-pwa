@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import ThemeToggle from './ThemeToggle';
 
 const FEATURES = [
   {
@@ -287,6 +288,7 @@ export default function HomePage() {
           <img src="/logo.png" alt="PathMate" />
         </Link>
         <nav className="pm-nav-links">
+          <a href="#video">Video</a>
           <a href="#unique">Anookha kya hai</a>
           <a href="#features">Features</a>
           <a href="#how">Kaise kaam karta hai</a>
@@ -294,6 +296,7 @@ export default function HomePage() {
           <a href="#judges">Judges ke sawal</a>
         </nav>
         <div className="pm-nav-cta">
+          <ThemeToggle />
           <Link href="/login" className="pm-btn pm-btn-ghost">Login</Link>
           <ApkButton variant="pm-btn-yellow" label="APK download" />
         </div>
@@ -384,6 +387,27 @@ export default function HomePage() {
           <div className="pm-score-cell"><strong>25</strong><span>Bheer</span></div>
           <p>Har route ka score in teen cheezon se banta hai — Shortest, Recommended aur Safest, teen options har dafa.</p>
         </div>
+      </section>
+
+
+      <section className="pm-section pm-video-sec" id="video">
+        <SectionHead
+          no="▶"
+          label="Video guide"
+          title="2 minute mein PathMate"
+          lead="Tamam 20 features ek hi video mein — mehfooz rasta, family tracking, aur jab sab band ho jaye to location hawa mein. Play dabayein aur poora PathMate samajh jayein."
+        />
+        <div className="pm-video-wrap">
+          <video
+            className="pm-video"
+            src="/pathmate-guide.mp4"
+            poster="/pathmate-guide-poster.jpg"
+            controls
+            preload="metadata"
+            playsInline
+          />
+        </div>
+        <p className="pm-video-note">2:00 minute · Light theme guide · Har feature screen par naam ke saath</p>
       </section>
 
       <section className="pm-section pm-unique" id="unique">
@@ -572,6 +596,8 @@ export default function HomePage() {
           </nav>
           <nav className="pm-footer-links" aria-label="Sections">
             <span>Sections</span>
+            <a href="#video">Video</a>
+          <a href="#video">Video guide</a>
             <a href="#unique">Anookha kya hai</a>
             <a href="#features">Features</a>
             <a href="#how">Kaise kaam karta hai</a>

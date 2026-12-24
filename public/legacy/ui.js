@@ -1,4 +1,16 @@
 
+// ---------- v36 Dark/Light theme ----------
+function pmTheme(){return document.documentElement.dataset.theme==='light'?'light':'dark'}
+function pmApplyTheme(t){
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('pm_theme',t)}catch(e){}
+  document.querySelectorAll('.pm-theme-btn').forEach(function(b){b.textContent=(t==='light'?'\u263E Dark':'\u2600 Light')});
+  if(typeof applyMapPaint==='function')applyMapPaint();
+}
+function pmToggleTheme(){var t=pmTheme()==='light'?'dark':'light';pmApplyTheme(t);toast(t==='light'?'Light theme on':'Dark theme on')}
+(function(){try{var t=localStorage.getItem('pm_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}})();
+document.addEventListener('DOMContentLoaded',function(){pmApplyTheme(pmTheme())});
+
 // ---------- State ----------
 var map=null,myPos=null,gpsMarker=null,destMarker=null,famMarker=null;
 var pinLayers=[],pinGroup=null,routeLayers=[],routeLabels=[],routes=[],selectedRoute=-1,dest=null,destName='';
@@ -415,7 +427,7 @@ function googleTileUrl(lyrs){return 'https://mt{s}.google.com/vt/lyrs='+lyrs+'&x
 // Values asal Karachi tile par simulate karke chuni hain — night mein
 // background gehra grey, labels kaale aur saaf parhne ke qabil rehte hain.
 function basePaintFor(kind){
-  if(mode!=='night')return {'raster-brightness-min':0,'raster-brightness-max':1,
+  if(mode!=='night'||pmTheme()==='light')return {'raster-brightness-min':0,'raster-brightness-max':1,
     'raster-saturation':0,'raster-contrast':0,'raster-hue-rotate':0,'raster-opacity':1};
   if(kind==='roadmap')return {'raster-brightness-min':0,'raster-brightness-max':0.42,
     'raster-saturation':-0.25,'raster-contrast':0.18,'raster-hue-rotate':12,'raster-opacity':1};
