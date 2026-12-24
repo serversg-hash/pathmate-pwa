@@ -12,10 +12,10 @@
   <div class="form-card">
     <label>Email</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
-      <input id="li-email" type="email" placeholder="Enter your email"></div>
+      <input id="li-email" type="email" placeholder="Enter your email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
     <label>Password</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <input id="li-pass" type="password" placeholder="Enter your password">
+      <input id="li-pass" type="password" placeholder="Enter your password" autocomplete="current-password">
       <button class="eye" onclick="toggleEye('li-pass',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="forgot-row"><a class="link" onclick="show('scr-forgot')">Forgot password?</a></div>
     <button class="btn btn-yellow" onclick="doLogin()">Login karein <span class="arr">&#8594;</span></button>
@@ -35,20 +35,20 @@
   <div class="form-card">
     <label>Full Name</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-      <input id="su-name" placeholder="Apna poora naam likhein"></div>
+      <input id="su-name" placeholder="Apna poora naam likhein" autocomplete="name"></div>
     <label>Email</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
-      <input id="su-email" type="email" placeholder="example@email.com"></div>
+      <input id="su-email" type="email" placeholder="example@email.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
     <label>Phone Number</label>
     <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
-      <input id="su-phone" type="tel" placeholder="300 1234567"></div>
+      <input id="su-phone" type="tel" placeholder="300 1234567" autocomplete="tel-national" inputmode="tel"></div>
     <label>Password</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <input id="su-pass" type="password" placeholder="Password banayein">
+      <input id="su-pass" type="password" placeholder="Password banayein (kam az kam 6 harf)" autocomplete="new-password">
       <button class="eye" onclick="toggleEye('su-pass',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <label>Confirm Password</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <input id="su-pass2" type="password" placeholder="Password dobara likhein">
+      <input id="su-pass2" type="password" placeholder="Password dobara likhein" autocomplete="new-password">
       <button class="eye" onclick="toggleEye('su-pass2',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="checkrow"><input type="checkbox" id="su-consent"><span>Family tracking ke liye location share karne par raazi hun.</span></div>
     <button class="btn btn-yellow" onclick="doSignup()"><span>Signup karein<small>OTP email par aayega</small></span><span class="arr">&#8594;</span></button>
@@ -92,15 +92,15 @@
   <p class="sub">Apni email likhein, hum<br>reset code bhejenge</p>
   <label>Email Address</label>
   <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
-    <input id="fp-email" type="email" placeholder="apka@email.com"></div>
+    <input id="fp-email" type="email" placeholder="apka@email.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
   <div class="note-right">Hum aapke email par 6-digit<br>code bhejenge.</div>
   <button class="btn btn-yellow" onclick="doForgot()">Reset code bhejein <span class="arr">&#8594;</span></button>
   <div id="fp-step2" style="display:none">
     <label>Reset code (email par aaya)</label>
-    <div class="field"><input id="fp-otp" inputmode="numeric" placeholder="6-digit code"></div>
+    <div class="field"><input id="fp-otp" inputmode="numeric" placeholder="6-digit code" autocomplete="one-time-code" maxlength="6"></div>
     <label>Naya password</label>
     <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <input id="fp-newpass" type="password" placeholder="Naya password"></div>
+      <input id="fp-newpass" type="password" placeholder="Naya password (kam az kam 6 harf)" autocomplete="new-password"></div>
     <button class="btn btn-yellow" onclick="doReset()">Password reset karein <span class="arr">&#8594;</span></button>
   </div>
   <div class="center-link">&#8592; Login par wapas <a class="link" onclick="show('scr-login')">jayein</a></div>
@@ -321,8 +321,8 @@
     <div id="trusted-saved"><p class="muted small">Abhi koi trusted contact save nahi hai. Neeche ghar walay ka number likhein — tracking ON karte hi wohi number save ho jayega aur location usi ko jayegi.</p></div>
     <label>Ghar walay ka mobile number (jisay location jayegi)</label>
     <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
-      <input id="trusted" type="tel" placeholder="300 1234567"></div>
-    <div class="checkrow"><input type="checkbox" id="track-consent"><span>Main raazi hun ke meri location internet waves se live aur har 5 minute mein SMS se is number par jaye. Data off honay par SMS lagega — package na ho to SIM se paisay kat sakte hain.</span></div>
+      <input id="trusted" type="tel" placeholder="300 1234567" autocomplete="tel-national" inputmode="tel"></div>
+    <div class="checkrow"><input type="checkbox" id="track-consent"><span>Main raazi hun ke meri location internet se live share ho — public link aur Family Circle board par. Web par SMS khud nahi jata; SMS backup sirf Android app mein hai.</span></div>
     <div class="chip-row"><span class="chip" id="last-sent">Abhi tak location nahi bheji</span></div>
     <div class="sms-card" id="sms-card">
       <div class="row"><span class="k">SMS permission</span><span class="v" id="sms-perm">check ho raha hai…</span></div>
@@ -369,8 +369,8 @@
       <div class="waves-note">SOS dabane se radio packet + internet waves + SMS, teeno se madad ka signal jayega.</div>
     </div>
     <button class="btn btn-yellow" id="btn-track" onclick="toggleTracking()">Tracking ON karein <span class="arr">&#8594;</span></button>
-    <button class="btn btn-ghost" onclick="sendLocationSms(true)">Abhi ek location SMS bhejein</button>
-    <button class="btn btn-ghost" onclick="sendReached()">Ghar pohnch gaya — SMS bhejein</button>
+    <button class="btn btn-ghost" id="btn-sms-now" onclick="sendLocationSms(true)">Abhi ek location SMS bhejein</button>
+    <button class="btn btn-ghost" id="btn-reached" onclick="sendReached()">Ghar pohnch gaya — khabar bhejein</button>
   </div>
 
   <!-- REPORT SHEET (photo: Report karein) -->
@@ -394,7 +394,7 @@
       <span style="color:var(--muted)">Edit &#8250;</span>
     </div>
     <button class="btn btn-yellow" onclick="submitReport()" style="border-radius:999px">Report bhejein <span class="arr">&#8594;</span></button>
-    <p class="muted small" style="text-align:center">&#9729; Offline save ho jayega, net aate hi sync</p>
+    <p class="muted small" style="text-align:center">Report server par save hoti hai — internet lazmi hai</p>
   </div>
 
 
@@ -420,6 +420,18 @@
       <div class="profile-row"><span class="k">Trusted contact</span><span class="v" id="profile-trusted">set nahi hai</span></div>
       <div class="profile-row"><span class="k">Voice navigation</span><button type="button" class="profile-voice-btn" id="profile-voice-toggle" onclick="toggleVoiceNav(event)">ON</button></div>
       <div class="profile-row"><span class="k">App version</span><span class="v" id="profile-version">25.0.0</span></div>
+    </div>
+    <div class="profile-edit">
+      <div class="section-head"><span class="t">Profile badlein</span></div>
+      <label>Naam</label>
+      <div class="field"><input id="pf-name" placeholder="Apna poora naam" autocomplete="name"></div>
+      <label>Phone number</label>
+      <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
+        <input id="pf-phone" type="tel" placeholder="300 1234567" autocomplete="tel-national" inputmode="tel"></div>
+      <label>Trusted contact (ghar wala)</label>
+      <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
+        <input id="pf-trusted" type="tel" placeholder="300 1234567" autocomplete="tel-national" inputmode="tel"></div>
+      <button class="btn btn-yellow" id="btn-profile-save" onclick="__pmSaveProfile()">Profile save karein</button>
     </div>
     <button class="btn btn-yellow" onclick="navTo('track')">Family Tracking <span class="arr">&#8594;</span></button>
     <button class="btn btn-ghost" onclick="navTo('report')">Report karein</button>

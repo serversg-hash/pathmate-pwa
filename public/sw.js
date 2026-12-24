@@ -1,5 +1,5 @@
 // PathMate service worker — offline shell (app UI + logo + map engine cache).
-const CACHE = 'pathmate-v1';
+const CACHE = 'pathmate-v2';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

@@ -1,6 +1,7 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const FEATURES = [
   {
@@ -118,6 +119,80 @@ function DownloadIcon() {
   );
 }
 
+// APK download — asal file check karke size dikhata hai; file na ho to
+// button band + saaf wajah, fake download kabhi nahi.
+function ApkButton({ className = '', label = 'Android APK' }) {
+  const [state, setState] = useState('checking'); // checking | ready | missing
+  const [sizeMb, setSizeMb] = useState('');
+  const [clicked, setClicked] = useState(false);
+
+  function check() {
+    setState('checking');
+    fetch('/PathMate.apk', { method: 'HEAD' })
+      .then((r) => {
+        if (!r.ok) { setState('missing'); return; }
+        const len = Number(r.headers.get('content-length') || 0);
+        if (len > 0) setSizeMb((len / 1048576).toFixed(1) + ' MB');
+        setState('ready');
+      })
+      .catch(() => setState('missing'));
+  }
+  useEffect(check, []);
+
+  if (state === 'missing') {
+    return (
+      <button type="button" className={'pm-btn pm-btn-outline ' + className} onClick={check} title="APK file abhi server par nahi mili — dobara check karein">
+        <DownloadIcon /> APK abhi available nahi — dobara check karein
+      </button>
+    );
+  }
+  return (
+    <a
+      href="/PathMate.apk"
+      download="PathMate.apk"
+      className={'pm-btn pm-btn-outline ' + className}
+      aria-disabled={state === 'checking'}
+      onClick={() => { setClicked(true); setTimeout(() => setClicked(false), 4000); }}
+    >
+      <DownloadIcon />
+      {clicked ? 'Download shuru ho gaya…' : label + (sizeMb ? ' · ' + sizeMb : state === 'checking' ? ' …' : '')}
+    </a>
+  );
+}
+
+// Asal code opener — family se mila 6-harf code daalo, seedha live/circle
+// board khulta hai. Koi demo code nahi.
+function CodeOpener({ kind }) {
+  const router = useRouter();
+  const [code, setCode] = useState('');
+  const [err, setErr] = useState('');
+  const isCircle = kind === 'circle';
+  function open(e) {
+    e.preventDefault();
+    const c = code.trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(c)) { setErr('6 harf/number wala code likhein — maslan ABC234'); return; }
+    setErr('');
+    router.push((isCircle ? '/circle/' : '/live/') + c);
+  }
+  return (
+    <form className="pm-code-form" onSubmit={open}>
+      <span className="pm-code-prefix">pathmate-pwa.vercel.app/{isCircle ? 'circle' : 'live'}/</span>
+      <input
+        value={code}
+        onChange={(e) => { setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)); setErr(''); }}
+        placeholder="CODE"
+        aria-label={(isCircle ? 'Family Circle' : 'Live location') + ' code'}
+        autoCapitalize="characters"
+        autoCorrect="off"
+        spellCheck={false}
+        maxLength={6}
+      />
+      <button type="submit" className="pm-btn pm-btn-yellow">Kholein</button>
+      {err ? <span className="pm-code-err" role="alert">{err}</span> : null}
+    </form>
+  );
+}
+
 function SectionHead({ no, label, title, lead }) {
   return (
     <div className="pm-sec-head">
@@ -168,12 +243,10 @@ export default function HomePage() {
             </p>
             <div className="pm-hero-cta">
               <Link href="/app" className="pm-btn pm-btn-yellow pm-btn-lg">App kholein</Link>
-              <a href="/PathMate.apk" download className="pm-btn pm-btn-outline pm-btn-lg">
-                <DownloadIcon /> Android APK
-              </a>
+              <ApkButton className="pm-btn-lg" />
             </div>
             <p className="pm-hero-note">
-              Browser mein foran kholein, ya APK install karein — Android v28.0.0, sirf ~1 MB.{' '}
+              Browser mein foran kholein, ya Android APK install karein.{' '}
               <Link href="/signup">Account banayein</Link>
             </p>
           </div>
@@ -313,16 +386,12 @@ export default function HomePage() {
             browser mein kholein — <strong>bina login, bina app</strong> — live location,
             battery, ETA aur SOS status map par dikhta hai.
           </p>
-          <div className="pm-link-demo">
-            <span>pathmate.app/live/</span><strong>K7X2P9</strong>
-          </div>
+          <CodeOpener kind="live" />
           <p>
             Aur poori family ke liye <strong>Family Circle Live Board</strong> — ek hi link
             par sab members ki live location ek map par, har ek ki battery, ETA aur SOS status ke saath.
           </p>
-          <div className="pm-link-demo">
-            <span>pathmate.app/circle/</span><strong>FAM248</strong>
-          </div>
+          <CodeOpener kind="circle" />
           <Link href="/signup" className="pm-btn pm-btn-yellow">Apna live link banayein</Link>
         </div>
         <div className="pm-channels">
@@ -343,9 +412,7 @@ export default function HomePage() {
         <p>Browser mein kholein ya phone par install karein — PathMate PWA hai, app store ki zaroorat nahi. Android ke liye APK bhi hazir hai.</p>
         <div className="pm-hero-cta">
           <Link href="/app" className="pm-btn pm-btn-yellow pm-btn-lg">Open App</Link>
-          <a href="/PathMate.apk" download className="pm-btn pm-btn-outline pm-btn-lg">
-            <DownloadIcon /> Android APK download
-          </a>
+          <ApkButton className="pm-btn-lg" label="Android APK download" />
           <Link href="/login" className="pm-btn pm-btn-ghost pm-btn-lg">Login karein</Link>
         </div>
       </section>

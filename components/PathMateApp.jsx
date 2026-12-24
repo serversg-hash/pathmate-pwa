@@ -35,7 +35,10 @@ export default function PathMateApp({ initialScreen }) {
     let cancelled = false;
     (async () => {
       try {
-        const html = await fetch('/legacy/ui-body.html').then((r) => r.text());
+        const html = await fetch('/legacy/ui-body.html').then((r) => {
+          if (!r.ok) throw new Error('UI load fail: ' + r.status);
+          return r.text();
+        });
         if (cancelled || !hostRef.current) return;
         hostRef.current.innerHTML = html;
         for (const src of SCRIPTS) await loadScript(src);
@@ -53,9 +56,15 @@ export default function PathMateApp({ initialScreen }) {
   return (
     <main>
       {!ready && (
-        <div className="pm-loading">
+        <div className="pm-loading" role="status" aria-live="polite">
           <img src="/logo.png" alt="PathMate" />
-          <div>{failed ? 'App load nahi ho saka — internet check karke refresh karein' : 'PathMate load ho raha hai…'}</div>
+          {!failed && <div className="pm-spinner" aria-hidden="true" />}
+          <div>{failed ? 'App load nahi ho saka — internet check karein' : 'PathMate load ho raha hai…'}</div>
+          {failed && (
+            <button type="button" className="pm-retry" onClick={() => window.location.reload()}>
+              Dobara try karein
+            </button>
+          )}
         </div>
       )}
       <div ref={hostRef} style={{ display: ready ? 'block' : 'none', height: '100dvh' }} />
