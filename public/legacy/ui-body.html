@@ -352,6 +352,16 @@
       <div class="channel-line" id="channel-line">Channel: SMS ready hai</div>
       <div class="waves-note">Note: ye muft public broker hai — <b style="color:#fff">code hi chaabi hai</b>, kisi ajnabi ko code mat dein. Sirf apne ghar walon ko dein.</div>
     </div>
+    <div class="v28-card" id="public-link-card">
+      <div class="v28-head"><div class="t">Public Live Link + Family Circle <span class="sub">bina app, bina login</span></div><span class="chip">Website</span></div>
+      <div class="v28-note">Tracking ON ho to ghar walay sirf browser mein link khol kar aap ki live location dekh sakte hain. <b>Family Circle</b> board par sab ghar walay ek hi map par dikhte hain. Link mein wohi code hai jo upar Live Waves mein hai.</div>
+      <div class="v28-btns">
+        <button class="primary" onclick="sharePublicLink('live')">Live link share karein</button>
+        <button onclick="sharePublicLink('circle')">Circle board share karein</button>
+      </div>
+      <div class="v28-row"><span class="k">Live link</span><span class="v" id="public-live-url">code banne par yahan aayega</span></div>
+      <div class="v28-row"><span class="k">Circle board</span><span class="v" id="public-circle-url">code banne par yahan aayega</span></div>
+    </div>
     <div class="radio-card" id="radio-card">
       <div class="radio-head"><span class="radio-dot" id="radio-dot"></span>
         <div class="t">Radio Packet Mode <span style="color:var(--muted);font-size:12.5px;font-weight:700">Bluetooth backup — net/SMS ke baghair</span></div>
@@ -420,7 +430,7 @@
       <div class="profile-row"><span class="k">Trusted contact</span><span class="v" id="profile-trusted">set nahi hai</span></div>
       <div class="profile-row"><span class="k">Voice navigation</span><button type="button" class="profile-voice-btn" id="profile-voice-toggle" onclick="toggleVoiceNav(event)">ON</button></div>
       <div class="profile-row"><span class="k">Voice test</span><button type="button" class="profile-voice-btn" id="profile-voice-test" onclick="testVoiceNav(event)">Voice test karein</button></div>
-      <div class="profile-row"><span class="k">App version</span><span class="v" id="profile-version">25.0.0</span></div>
+      <div class="profile-row"><span class="k">App version</span><span class="v" id="profile-version">31.0.0</span></div>
     </div>
     <div class="profile-edit">
       <div class="section-head"><span class="t">Profile badlein</span></div>
@@ -439,6 +449,19 @@
     <button class="btn btn-danger" id="profile-logout-btn" onclick="askLogout()">Logout</button>
   </div>
 
+  <!-- FEATURES SHEET v31: tamam khasusiyat ek jagah -->
+  <div class="sheet" id="sheet-features" style="display:none">
+    <div class="grab-wrap" data-sheet="sheet-features"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-features" onclick="toggleSheet('sheet-features',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="track-head">
+      <button class="back-btn" onclick="navTo('home')">&#8249;</button>
+      <div style="flex:1"><div class="t">Khasusiyat — tamam features</div><div class="s">Har feature yahan hai, koi chhupa nahi</div></div>
+      <span class="chip yellow">20 features</span>
+    </div>
+    <p class="muted small">Har card par likha hai feature <b style="color:#FFC400">kahan milega</b>. "Abhi try karein" dabayein — app seedha usi screen par le jayegi aur woh hissa chamak kar dikhega.</p>
+    <div class="feat-grid" id="feat-grid"></div>
+    <p class="muted small" style="margin-top:14px">Website par bhi tamam features cards mein hain: pathmate-pwa.vercel.app — wahan se APK bhi download hota hai.</p>
+  </div>
+
   <div class="bottomnav">
     <button id="nav-home" class="on" onclick="navTo('home')">
       <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Home</button>
@@ -446,6 +469,8 @@
       <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Explore</button>
     <button id="nav-track" onclick="navTo('track')">
       <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Trips</button>
+    <button id="nav-features" onclick="navTo('features')">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Khasusiyat</button>
     <button id="nav-profile" onclick="navTo('profile')">
       <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
   </div>

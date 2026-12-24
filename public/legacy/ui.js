@@ -1470,7 +1470,7 @@ function toggleFromTo(ev){
 function toggleMapFull(){
   var full=document.body.classList.toggle('map-full');
   if(full){
-    ['sheet-home','sheet-routes','sheet-track','sheet-report','sheet-profile'].forEach(function(id){
+    ['sheet-home','sheet-routes','sheet-track','sheet-report','sheet-profile','sheet-features'].forEach(function(id){
       var el=$(id);if(el){el.classList.add('collapsed');syncSheetButtons(el)}
     });
     toast('Poora map — band karne ke liye upar wala button dabayein');
@@ -1528,11 +1528,11 @@ window.onerror=function(msg,src,line){
 
 // ---------- Nav ----------
 function navTo(tab){
-  ['home','routes','track','report','profile'].forEach(function(t){
+  ['home','routes','track','report','profile','features'].forEach(function(t){
     $('sheet-'+t).style.display=(t===tab)?'block':'none';
   });
   if(tab==='profile')loadProfile();
-  ['home','track','report','profile'].forEach(function(t){
+  ['home','track','report','profile','features'].forEach(function(t){
     $('nav-'+t).className=(t===tab)?'on':'';
   });
   document.body.classList.toggle('routes-open',tab==='routes');
@@ -1834,3 +1834,85 @@ setTimeout(function(){
   }catch(e){}
   setTimeout(radioRefresh,900);
 },900);
+// ---------- v31 Features / Khasusiyat ----------
+var FEAT_ICONS={
+ route:'<path d="M6 19c6 0 6-12 12-12"/><circle cx="6" cy="19" r="2.4"/><path d="M18 3v6M18 3l4 2-4 2"/>',
+ modes:'<circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5L10 9h4l4.5 7.5"/>',
+ voice:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.5 7.5 0 0 1 0 10"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ lux:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>',
+ mood:'<path d="M3 12h3l2.5-6 4 12 3-8 1.5 2H21"/>',
+ haven:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M9.5 20v-5h5v5"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ family:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.4 3.8-5 6.5-5s5.3 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ waves:'<path d="M2 12c2.5-3 5-3 7.5 0S14.5 15 17 12s3.5-2.4 5-1"/><path d="M2 17c2.5-3 5-3 7.5 0S14.5 20 17 17"/>',
+ sms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
+ ble:'<path d="M7 8l10 8-5 4V4l5 4L7 16"/>',
+ sound:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15 9a4.5 4.5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/>',
+ wifi:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor"/>',
+ qr:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 17.5v3h-3"/>',
+ rakshak:'<path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M12 8v4l2.5 2.5"/>',
+ fall:'<path d="M4 4l5 5M20 4l-5 5"/><circle cx="12" cy="14" r="4"/><path d="M12 21v-3"/>',
+ sos:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.8v.4"/>'
+};
+var FEATURES=[
+ ['route','Mehfooz Rasta — Night / Day','Raat ko roshni+bheer wala, din mein chaon wala rasta. Score: faasla 40, roshni/chaon 35, bheer 25.','Home tab — Night/Day button','home',null],
+ ['modes','Paidal · Bike · Gaari','Har sawari ka apna ETA aur scoring. Teen route: Shortest, Recommended, Safest — manzil lock ho jati hai.','Home tab — sawari wale button','home',null],
+ ['voice','Voice Navigation (English)','Mor se pehle awaz: "In two hundred meters, turn right." Profile se test bhi hota hai.','Profile tab — Voice test','profile','profile-voice-test'],
+ ['mic','Voice Search','Bol kar manzil dhoondein, likhna nahi padta.','Home tab — search mein mic','home','search'],
+ ['pin','Report Pins','Andhera, chaon, khatra — pin lagayein, route scoring mein foran shamil.','Explore tab — Report karein','report','report-grid'],
+ ['lux','Andhera Naapo','Light sensor se asal lux naap kar andhera report karein — andaza nahi, sensor data.','Explore tab — Andhera Naapo card','report','andhera-card'],
+ ['mood','Gali ka Mood — Sannata Score','Mic sirf awaz ka level naapta hai (recording nahi) + roshni + pins = gali kitni sunsaan hai.','Explore tab — Gali ka Mood card','report','gali-card'],
+ ['haven','Mehfooz Dukan — Safe Haven','Masjid, chai dhaba, petrol pump, hospital — ek tap se wahan tak mehfooz rasta.','Home tab — Safe Haven list','home','haven-list'],
+ ['compass','Bina Map ke Teer','Net/map na ho to compass ka bara teer manzil ki simt dikhata hai.','Home tab — Bina Map ke Teer button','home',null,'openTeer()'],
+ ['family','GharWala Mode — Family Tracking','Live location, ETA, battery — ghar walay be-fikar. Trusted contact par SMS bhi.','Trips tab — GharWala Mode','track',null],
+ ['link','Public Live Link + Family Circle','Bina app, bina login browser mein live location. Circle board par sab ghar walay ek map par.','Trips tab — Public Live Link card','track','public-link-card'],
+ ['waves','Live Waves — Internet Channel','Net ho to har 30 second mein live location family code se.','Trips tab — Live Waves card','track','waves-card'],
+ ['sms','SMS Backup','Net band ho to har 5 minute mein SMS se location. WhatsApp fallback bhi hai.','Trips tab — SMS card','track','sms-card'],
+ ['ble','Bluetooth Radio Packet','Net/SMS band ho to sirf Bluetooth ON — packet hawa mein, mesh relay 3 hops tak.','Trips tab — Radio Packet card','track','radio-card'],
+ ['sound','Sound Beacon — Awaz se Location','18–19 kHz awaz mein location speaker se doosre phone ke mic tak. Bina net, bina SIM.','Trips tab — Sound Beacon card','track','sound-card'],
+ ['wifi','WiFi Direct Peer','Bina router, do phone seedha WiFi se jud kar location share karte hain.','Trips tab — WiFi Direct card','track','wifi-card'],
+ ['qr','QR Location','Screen par QR dikhao, doosra phone scan kare — offline location pin lag jayega.','Trips tab — QR Location card','track','qr-card'],
+ ['rakshak','Rakshak Mode — Guardian Timer','Waqt par jawab na mile to khud SOS sab channels se. App band ho tab bhi alarm bajta hai.','Trips tab — Rakshak Mode card','track','rakshak-card'],
+ ['fall','Girna Detection','Phone gire ya zor ka jhatka lage to 10 second countdown, phir auto SOS.','Trips tab — Girna Detection card','track','fall-card'],
+ ['sos','SOS — Ek Tap Madad','Radio + internet waves + SMS, teeno se ek saath madad ka signal.','Trips tab — Radio card mein SOS button','track','sos-btn']
+];
+function buildFeatures(){
+  var g=$('feat-grid');if(!g||g.children.length)return;
+  g.innerHTML=FEATURES.map(function(f,i){
+    return '<div class="feat-card"><div class="fic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+FEAT_ICONS[f[0]]+'</svg></div>'
+      +'<div class="ft">'+f[1]+'</div><div class="fs">'+f[2]+'</div>'
+      +'<div class="fwhere">Kahan milega: '+f[3]+'</div>'
+      +'<button onclick="tryFeature('+i+')">Abhi try karein &#8594;</button></div>';
+  }).join('');
+}
+function tryFeature(i){
+  var f=FEATURES[i];if(!f)return;
+  navTo(f[4]);
+  setTimeout(function(){
+    if(f[6]){try{eval(f[6])}catch(e){}return}
+    if(f[5]){var el=$(f[5]);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
+      el.classList.add('feat-flash');setTimeout(function(){el.classList.remove('feat-flash')},2600);}}
+  },420);
+}
+function waveCodeNow(){var el=$('wave-code');var c=el?el.textContent.trim():'';
+  return /^[A-Z0-9]{6}$/.test(c)?c:''}
+function refreshPublicLinks(){
+  var c=waveCodeNow();
+  var l=$('public-live-url'),ci=$('public-circle-url');
+  if(l)l.textContent=c?('pathmate-pwa.vercel.app/live/'+c):'code banne par yahan aayega';
+  if(ci)ci.textContent=c?('pathmate-pwa.vercel.app/circle/'+c):'code banne par yahan aayega';
+}
+function sharePublicLink(kind){
+  var c=waveCodeNow();
+  if(!c){toast('Pehle Tracking ON karein — code bante hi link tayyar hoga');return}
+  var url='https://pathmate-pwa.vercel.app/'+kind+'/'+c;
+  var txt=kind==='circle'
+    ?'PathMate Family Circle — sab ghar walon ki live location ek map par: '+url
+    :'PathMate live location — bina app, bina login yahan dekhein: '+url;
+  try{Android.shareText(txt)}catch(e){toast(url)}
+}
+setInterval(refreshPublicLinks,3000);
+buildFeatures();

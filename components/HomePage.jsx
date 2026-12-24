@@ -36,6 +36,32 @@ const FEATURES = [
   },
 ];
 
+
+// TAMAM features — ek hi jagah, har card par label: App / Website / Dono,
+// aur app mein kahan milega. Judges homepage kholte hi sab dekh lein.
+const ALL_FEATURES = [
+  ['Mehfooz Rasta — Night / Day', 'Raat ko roshni aur bheer wala, din mein chaon wala rasta. Score: faasla 40, roshni/chaon 35, bheer 25.', 'Dono', 'App: Home tab', <path d="M6 19c6 0 6-12 12-12" />],
+  ['Paidal · Bike · Gaari', 'Har sawari ka apna ETA aur scoring. Shortest, Recommended, Safest — teen route, manzil lock ke saath.', 'Dono', 'App: Home tab', <><circle cx="5.5" cy="16.5" r="3.2" /><circle cx="18.5" cy="16.5" r="3.2" /><path d="M5.5 16.5L10 9h4l4.5 7.5" /></>],
+  ['Voice Navigation (English)', 'Mor se pehle awaz mein hidayat: "In two hundred meters, turn right."', 'Dono', 'App: Profile > Voice test', <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.5 7.5 0 0 1 0 10" /></>],
+  ['Voice Search', 'Bol kar manzil dhoondein, likhna nahi padta.', 'Dono', 'App: Home > search mic', <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>],
+  ['Report Pins', 'Andhera, chaon, khatra — log pin lagate hain, route scoring mein foran shamil.', 'Dono', 'App: Explore tab', <><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></>],
+  ['Andhera Naapo', 'Light sensor se asal lux naap kar andhera report — andaza nahi, sensor data.', 'App', 'App: Explore > Andhera Naapo', <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2" /></>],
+  ['Gali ka Mood — Sannata Score', 'Mic sirf awaz ka level naapta hai (recording nahi) + roshni + pins = gali kitni sunsaan hai, live.', 'App', 'App: Explore > Gali ka Mood', <path d="M3 12h3l2.5-6 4 12 3-8 1.5 2H21" />],
+  ['Mehfooz Dukan — Safe Haven', 'Masjid, chai dhaba, petrol pump, hospital — ek tap se wahan tak mehfooz rasta.', 'Dono', 'App: Home > Safe Haven', <><path d="M4 11l8-7 8 7" /><path d="M6 9.5V20h12V9.5" /></>],
+  ['Bina Map ke Teer', 'Net/map na ho to compass ka bara teer manzil ki simt dikhata hai.', 'App', 'App: Home > Bina Map ke Teer', <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>],
+  ['GharWala Mode — Family Tracking', 'Live location, ETA aur battery ghar walon ko — be-fikar safar.', 'Dono', 'App: Trips tab', <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1.2-3.4 3.8-5 6.5-5s5.3 1.6 6.5 5" /></>],
+  ['Public Live Link', 'Bina app, bina login — browser mein link kholo, live location map par.', 'Website', 'Website: /live/CODE', <><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></>],
+  ['Family Circle Live Board', 'Ek link par sab ghar walay ek hi map par — location, battery, ETA, SOS.', 'Website', 'Website: /circle/CODE', <><circle cx="8" cy="9" r="3" /><circle cx="16.5" cy="9" r="3" /><path d="M2.5 20c1-3.2 3-4.8 5.5-4.8s4.5 1.6 5.5 4.8" /></>],
+  ['Live Waves — Internet Channel', 'Net ho to har 30 second mein live location family code se.', 'Dono', 'App: Trips > Live Waves', <path d="M2 12c2.5-3 5-3 7.5 0S14.5 15 17 12s3.5-2.4 5-1M2 17c2.5-3 5-3 7.5 0S14.5 20 17 17" />],
+  ['SMS Backup + WhatsApp', 'Net band ho to har 5 minute mein SMS se location; na jaye to WhatsApp fallback.', 'App', 'App: Trips > SMS card', <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12.5h5" /></>],
+  ['Bluetooth Radio Packet', 'Net/SMS band ho to sirf Bluetooth ON — location packet hawa mein, mesh relay 3 hops tak.', 'App', 'App: Trips > Radio Packet', <path d="M7 8l10 8-5 4V4l5 4L7 16" />],
+  ['Sound Beacon — Awaz se Location', '18–19 kHz awaz mein location speaker se doosre phone ke mic tak. Bina net, bina SIM.', 'App', 'App: Trips > Sound Beacon', <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M15 9a4.5 4.5 0 0 1 0 6M18 6a9 9 0 0 1 0 12" /></>],
+  ['WiFi Direct Peer', 'Bina router, do phone seedha WiFi se jud kar location share karte hain.', 'App', 'App: Trips > WiFi Direct', <><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" /><circle cx="12" cy="19.4" r="1.3" fill="#FFC400" /></>],
+  ['QR Location', 'Screen par QR dikhao, doosra phone scan kare — offline location pin lag jayega.', 'App', 'App: Trips > QR Location', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><path d="M13.5 13.5h3v3h-3zM20.5 17.5v3h-3" /></>],
+  ['Rakshak Mode — Guardian Timer', 'Waqt par jawab na mile to khud SOS sab channels se. App band ho tab bhi alarm bajta hai.', 'App', 'App: Trips > Rakshak Mode', <><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z" /><path d="M12 8v4l2.5 2.5" /></>],
+  ['Girna Detection + SOS', 'Phone gire to 10 second countdown, phir auto SOS. SOS button se radio + waves + SMS ek saath.', 'App', 'App: Trips > Girna Detection', <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.8v.4" /></>],
+];
+
 const CHANNELS = [
   ['Internet waves', 'Net ho to location har 30 second mein real-time family ke phone par.'],
   ['SMS backup', 'Net band ho jaye to har 5 minute mein SMS se location jati hai.'],
@@ -340,19 +366,20 @@ export default function HomePage() {
       <section className="pm-section" id="features">
         <SectionHead
           no="02"
-          label="Features"
-          title="Safar mehfooz, ghar walay be-fikar"
-          lead="Ek hi app mein mehfooz rasta, voice guidance aur family tracking — net ho ya na ho."
+          label="Tamam features"
+          title="Har feature, ek hi jagah — koi chhupa nahi"
+          lead="Neeche PathMate ke tamam 20 features cards mein hain. Har card par label hai ke feature App par hai, Website par hai, ya Dono par — aur app mein woh kahan milega. App ke andar bhi neeche Khasusiyat tab mein yehi cards hain, har card ka button seedha usi screen par le jata hai."
         />
         <div className="pm-grid">
-          {FEATURES.map((f, i) => (
-            <article className="pm-card" key={f.title}>
+          {ALL_FEATURES.map(([title, text, where, appWhere, icon], i) => (
+            <article className="pm-card" key={title}>
               <div className="pm-card-top">
                 <span className="pm-card-no">{String(i + 1).padStart(2, '0')}</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC400" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{f.icon}</svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC400" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
               </div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className="pm-unique-tag">{where === 'Dono' ? 'App + Website dono par' : where === 'App' ? 'Sirf Android App par' : 'Sirf Website par'} · {appWhere}</span>
             </article>
           ))}
         </div>
