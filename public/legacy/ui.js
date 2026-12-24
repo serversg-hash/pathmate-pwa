@@ -1914,5 +1914,9 @@ function sharePublicLink(kind){
     :'PathMate live location — bina app, bina login yahan dekhein: '+url;
   try{Android.shareText(txt)}catch(e){toast(url)}
 }
-setInterval(refreshPublicLinks,3000);
+function copyPublicLink(kind){var c=waveCodeNow();if(!c){toast('Pehle Tracking ON karein — code bante hi link tayyar hoga');return}
+  var url='https://pathmate-pwa.vercel.app/'+kind+'/'+c;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copy ho gaya')},function(){toast(url)})}
+  else{try{Android.copyText(url);toast('Link copy ho gaya')}catch(e){toast(url)}}}
+setInterval(refreshPublicLinks,3000);refreshPublicLinks();
 buildFeatures();

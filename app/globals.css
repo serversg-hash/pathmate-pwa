@@ -468,3 +468,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media (min-width:640px) and (max-width:1023px){.pm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 html,body{overflow-x:hidden}
+
+/* ===== v28 cards (Public Live Link waghera) — PWA mein CSS missing tha ===== */
+.v28-card{background:linear-gradient(165deg,#122C54,#0C1F3E 62%);border:1px solid #24477C;border-radius:16px;padding:16px;margin:14px 0;max-width:100%;min-width:0;overflow:hidden;box-shadow:0 8px 20px rgba(3,10,24,.35)}
+.v28-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.v28-head .t{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;line-height:1.35;color:#fff;overflow-wrap:break-word}
+.v28-head .sub{display:block;color:#9FB3CC;font-size:12.5px;font-weight:700;margin-top:2px}
+.v28-head .chip{flex:0 0 auto;background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.45);color:#FFC400;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.v28-note{color:#A9BEDD;font-size:13px;line-height:1.6;margin-top:10px;overflow-wrap:break-word}
+.v28-note b{color:#fff}
+.v28-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.v28-btns button{flex:1 1 0;min-width:140px;background:#0B1E3A;color:#E8F0FB;border:1.5px solid #2A4A7F;border-radius:12px;padding:13px 10px;font-weight:800;font-size:14px;min-height:50px;font-family:inherit;cursor:pointer;white-space:normal;overflow-wrap:break-word}
+.v28-btns button.primary{background:linear-gradient(180deg,#FFD23E,#FFC400);color:#10182B;border:none;box-shadow:0 6px 16px rgba(255,196,0,.22)}
+.v28-btns button:hover{filter:brightness(1.08)}
+.v28-btns button:active{transform:scale(.98)}
+.v28-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;background:#0B1E3A;border:1px solid #1E3A66;border-radius:12px;padding:11px 13px;margin-top:10px;font-family:inherit;text-align:left;cursor:pointer;min-width:0}
+.v28-row .k{flex:0 0 auto;color:#9FB3CC;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.v28-row .v{flex:1 1 auto;min-width:0;color:#FFC400;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v28-row:hover{border-color:rgba(255,196,0,.5)}
+@media (max-width:420px){.v28-btns button{flex:1 1 100%}.v28-row{flex-direction:column;align-items:flex-start;gap:3px}.v28-row .v{width:100%}}
+/* Safety: app sheets mein koi default safed button na aaye */
+.sheet button,.gsheet button,.modal-card button{font-family:inherit}
+.sheet button:not([class]),.gsheet button:not([class]){background:#0B1E3A;color:#E8F0FB;border:1.5px solid #2A4A7F;border-radius:12px;padding:12px 14px;font-weight:800;cursor:pointer}
