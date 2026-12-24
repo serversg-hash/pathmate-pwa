@@ -1890,11 +1890,29 @@ function buildFeatures(){
 }
 function tryFeature(i){
   var f=FEATURES[i];if(!f)return;
+  // Kuch features sirf Android App mein hain (sensor/Bluetooth/QR waghera) —
+  // PWA mein unka card hi nahi. Chup-chaap kuch na karne ki jagah saaf wajah.
+  var actionFn=f[6]?String(f[6]).replace(/\(.*$/,''):'';
+  if((f[6]&&typeof window[actionFn]!=='function')||(f[5]&&!$(f[5]))){
+    toast(f[1]+' sirf Android App mein hai — website par nahi chalta. APK homepage se download karein');
+    return;
+  }
   navTo(f[4]);
   setTimeout(function(){
-    if(f[6]){try{eval(f[6])}catch(e){}return}
-    if(f[5]){var el=$(f[5]);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
-      el.classList.add('feat-flash');setTimeout(function(){el.classList.remove('feat-flash')},2600);}}
+    if(f[6]){
+      try{eval(f[6])}catch(e){toast(f[1]+' sirf Android App mein hai')}
+      return;
+    }
+    if(!f[5])return;
+    var el=$(f[5]);if(!el)return;
+    // Card web par chhupa ho (maslan SMS card) to khaali scroll ki jagah wajah
+    if(el.offsetParent===null&&getComputedStyle(el).display==='none'){
+      toast(f[1]+' sirf Android App mein hai — website par nahi chalta. APK homepage se download karein');
+      return;
+    }
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.add('feat-flash');
+    setTimeout(function(){el.classList.remove('feat-flash')},2600);
   },420);
 }
 function waveCodeNow(){var el=$('wave-code');var c=el?el.textContent.trim():'';
