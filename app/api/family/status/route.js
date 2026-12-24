@@ -1,0 +1,16 @@
+import { connectDb } from '@/lib/db';
+import { ShareSession, Journey } from '@/lib/models';
+import { requireUser, json, err } from '@/lib/auth';
+export const runtime='nodejs';
+// Apni family tracking ka status (share sessions + active journey)
+export async function GET(req){
+  const user=await requireUser(req);
+  if(!user) return err('Login lazmi hai',401);
+  await connectDb();
+  const sessions=await ShareSession.find({owner:user._id,active:true}).sort({createdAt:-1}).lean();
+  const journey=await Journey.findOne({owner:user._id,status:{$in:['active','sos']}}).sort({createdAt:-1}).lean();
+  const origin=process.env.NEXT_PUBLIC_SITE_URL||new URL(req.url).origin;
+  return json({ok:true,trusted:user.trustedNumber||'',
+    sessions:sessions.map(s=>({code:s.code,publicUrl:origin+'/live/'+s.code,expiresAt:s.expiresAt,location:s.lastLocation||null})),
+    journey:journey?{id:String(journey._id),status:journey.status,destination:journey.destination,etaMinutes:journey.etaMinutes,remainingMeters:journey.remainingMeters,shareCode:journey.shareCode}:null});
+}

@@ -1,0 +1,452 @@
+
+<div id="splash"><img class="logo-lockup" src="/logo.png" alt="PathMate"><div class="tag">Light at night. Shade by day. Family always with you.</div></div>
+<!-- LOGIN (photo: Welcome back) -->
+<div class="screen" id="scr-login"><div class="scroll pad">
+  <div class="logo-center">
+    <img class="logo-lockup" src="/logo.png" alt="PathMate">
+    <div class="tagline">Light at night. Shade by day.</div>
+    <div class="tagline-bar"></div>
+  </div>
+  <h1 class="big">Welcome back</h1>
+  <p class="sub">Login karein aur apna safar continue karein.</p>
+  <div class="form-card">
+    <label>Email</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+      <input id="li-email" type="email" placeholder="Enter your email"></div>
+    <label>Password</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="li-pass" type="password" placeholder="Enter your password">
+      <button class="eye" onclick="toggleEye('li-pass',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="forgot-row"><a class="link" onclick="show('scr-forgot')">Forgot password?</a></div>
+    <button class="btn btn-yellow" onclick="doLogin()">Login karein <span class="arr">&#8594;</span></button>
+  </div>
+  <div class="center-link">Account nahi hai? <a class="link" onclick="show('scr-signup')">Signup karein</a></div>
+  <div class="foot-note">PathMate <b>&bull;</b> Safe <b>&bull;</b> Smart <b>&bull;</b> Simple</div>
+</div></div>
+
+<!-- SIGNUP (photo: Account banayein) -->
+<div class="screen" id="scr-signup"><div class="scroll pad">
+  <div class="logo-center">
+    <img class="logo-lockup" src="/logo.png" alt="PathMate">
+  </div>
+  <h1 class="big center">Account banayein</h1>
+  <p class="sub center">PathMate ke saath apni family ka safar,<br>asaan aur mehfooz banayein.</p>
+  <div class="tagline-bar"></div>
+  <div class="form-card">
+    <label>Full Name</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <input id="su-name" placeholder="Apna poora naam likhein"></div>
+    <label>Email</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+      <input id="su-email" type="email" placeholder="example@email.com"></div>
+    <label>Phone Number</label>
+    <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
+      <input id="su-phone" type="tel" placeholder="300 1234567"></div>
+    <label>Password</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="su-pass" type="password" placeholder="Password banayein">
+      <button class="eye" onclick="toggleEye('su-pass',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <label>Confirm Password</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="su-pass2" type="password" placeholder="Password dobara likhein">
+      <button class="eye" onclick="toggleEye('su-pass2',this)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="checkrow"><input type="checkbox" id="su-consent"><span>Family tracking ke liye location share karne par raazi hun.</span></div>
+    <button class="btn btn-yellow" onclick="doSignup()"><span>Signup karein<small>OTP email par aayega</small></span><span class="arr">&#8594;</span></button>
+  </div>
+  <div class="center-link">Pehle se account hai? <a class="link" onclick="show('scr-login')">Login karein</a></div>
+</div></div>
+
+<!-- OTP (photo: Email verify karein) -->
+<div class="screen" id="scr-otp"><div class="scroll pad">
+  <div class="top-auth">
+    <button class="back-btn" onclick="show('scr-signup')">&#8249;</button>
+    <img class="logo-lockup-sm" src="/logo.png" alt="PathMate">
+    <button class="back-btn" onclick="toast('Code email ke inbox ya spam folder mein check karein')">?</button>
+  </div>
+  <div class="hero-circle">
+    <svg width="86" height="86" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#FFC400"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#FFF3C4" stroke-width="1.8"/></svg>
+  </div>
+  <h1 class="big center">Email verify karein</h1>
+  <p class="sub center">6-digit code aap ki email par<br>bheja gaya hai</p>
+  <div style="text-align:center"><span class="email-chip"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span id="otp-email"></span></span></div>
+  <div class="otp-row" id="otp-boxes">
+    <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+    <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+  </div>
+  <div class="timer-row" id="otp-timer"></div>
+  <button class="btn btn-yellow" onclick="doVerifyOtp()">Verify karein <span class="arr">&#8594;</span></button>
+  <div class="center-link">Galat email hai? <a class="link" onclick="show('scr-signup')">Email badlein</a></div>
+</div></div>
+
+<!-- FORGOT (photo: Password bhool gaye?) -->
+<div class="screen" id="scr-forgot"><div class="scroll pad">
+  <div class="top-auth">
+    <button class="back-btn" onclick="show('scr-login')">&#8249;</button>
+    <img class="logo-lockup-sm" src="/logo.png" alt="PathMate">
+    <span style="width:46px"></span>
+  </div>
+  <div class="hero-circle solid">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#10182B" stroke-width="1.9"><circle cx="15.5" cy="8.5" r="5.5"/><path d="M11.5 12.5L3 21m4-1l3-3m-1.5-1.5l2.5-2.5"/></svg>
+  </div>
+  <h1 class="big">Password<br><span style="color:var(--yellow)">bhool gaye?</span></h1>
+  <p class="sub">Apni email likhein, hum<br>reset code bhejenge</p>
+  <label>Email Address</label>
+  <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+    <input id="fp-email" type="email" placeholder="apka@email.com"></div>
+  <div class="note-right">Hum aapke email par 6-digit<br>code bhejenge.</div>
+  <button class="btn btn-yellow" onclick="doForgot()">Reset code bhejein <span class="arr">&#8594;</span></button>
+  <div id="fp-step2" style="display:none">
+    <label>Reset code (email par aaya)</label>
+    <div class="field"><input id="fp-otp" inputmode="numeric" placeholder="6-digit code"></div>
+    <label>Naya password</label>
+    <div class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="fp-newpass" type="password" placeholder="Naya password"></div>
+    <button class="btn btn-yellow" onclick="doReset()">Password reset karein <span class="arr">&#8594;</span></button>
+  </div>
+  <div class="center-link">&#8592; Login par wapas <a class="link" onclick="show('scr-login')">jayein</a></div>
+  <div class="secure-card">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.9"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><div class="t">Secure Reset</div><div class="s">Aapka code 10 minute tak valid rahega.</div></div>
+  </div>
+</div></div>
+
+<!-- APP / MAP -->
+<div class="screen" id="scr-app">
+  <div class="topbar">
+    <div style="flex:1;min-width:0">
+      <img class="logo-lockup-sm" src="/logo.png" alt="PathMate">
+      <div class="loc">&#128205; Karachi - <b id="mode-label">Night Safe</b> <span id="mode-icon">&#9790;</span></div>
+    </div>
+    <div class="avatar" id="avatar-initial" onclick="navTo('profile')" role="button" aria-label="Profile">P</div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-chips" id="map-chips">
+      <span class="chip" id="mode-chip">&#9790; Night Mode</span>
+      <span class="chip" id="safe-chip"><span class="live-dot"></span> Safe
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/></svg></span>
+    </div>
+    <div class="fromto" id="fromto">
+      <div class="fromto-summary"><span style="color:var(--yellow)">&#9679;</span><span>Current Location</span><span style="color:var(--muted)">&#8594;</span><span class="dest" id="fromto-summary-dest">Manzil</span><span class="lock-chip" id="dest-lock-chip-mini">&#128274;</span><button type="button" class="fromto-min-btn" onclick="toggleFromTo(event)">Expand &#8963;</button></div>
+      <div class="fromto-full">
+      <div class="row">
+        <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#FFC400"/></svg>
+        <div style="flex:1;min-width:0"><div class="lbl">FROM</div><div class="val">Current Location</div></div>
+        <button class="icon-btn" style="width:44px;height:44px;flex-basis:44px" onclick="closeRoutes()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg></button>
+      </div>
+      <hr>
+      <div class="row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#FFC400"/></svg>
+        <div style="flex:1;min-width:0"><div class="lbl">TO</div><div class="val" id="fromto-dest">Manzil</div></div>
+      </div>
+      <div class="lock-row">
+        <span class="lock-chip" id="dest-lock-chip">&#128274; Manzil lock hai</span>
+        <span style="color:var(--muted);font-size:12.5px" id="dest-lock-hint">Route select karte hi manzil lock ho jayegi</span>
+        <button class="lock-btn" id="dest-lock-btn" onclick="toggleDestLock()">Lock karein</button>
+        <button type="button" class="fromto-min-btn" onclick="toggleFromTo(event)">Minimize &#8964;</button>
+      </div>
+      </div>
+    </div>
+
+    <div id="nav-top" onclick="toggleNavBars(event)">
+      <div class="nav-arrow"><svg id="nav-arrow-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10182B" stroke-width="2.6" stroke-linecap="round"><path d="M12 20V5M5.5 11L12 4.5 18.5 11"/></svg></div>
+      <div style="flex:1;min-width:0"><div id="nav-instr">Rasta follow karein</div><div id="nav-instr-sub">Navigation shuru ho rahi hai…</div></div>
+    </div>
+    <button id="nav-show" onclick="toggleNavBars(event)">Navigation dikhayein</button>
+    <div id="nav-arrival">
+      <div class="t">Manzil aa gayi</div>
+      <div class="s" id="nav-arrival-s">Aap manzil ke paas pohnch gaye hain.</div>
+      <div class="row">
+        <button class="primary" onclick="navArrivedSend(event)">Ghar walay ko bata dein</button>
+        <button class="ghost" onclick="endNavigation(event)">Navigation band karein</button>
+      </div>
+    </div>
+    <div id="nav-bottom">
+      <div class="nav-bottom-info">
+        <div><div id="nav-remain">-- km</div><div id="nav-eta">ETA --</div></div>
+        <span id="nav-mode-chip">Paidal</span>
+      </div>
+      <div class="nav-bottom-actions">
+        <button id="nav-heading-toggle" onclick="toggleHeadingUp(event)">Heading-up</button>
+        <button id="nav-voice-toggle" onclick="toggleVoiceNav(event)" aria-label="Voice navigation on ya off karein" title="Voice navigation"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path class="waves" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.5 7.5 0 0 1 0 10"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button id="nav-recenter" onclick="navRecenter(event)">Meri location</button>
+        <button id="nav-end" onclick="endNavigation(event)">End</button>
+      </div>
+    </div>
+    <div class="fabs">
+      <button class="fab" onclick="centerOnMe()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <button class="fab" onclick="toggleLayerPanel()" aria-label="Map layers"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+    <button id="compass-btn" onclick="compassTap(event)" aria-label="Compass: north ki taraf wapas / heading-up resume">
+      <svg class="needle" id="compass-needle" width="34" height="34" viewBox="0 0 40 40">
+        <polygon points="20,3 25,20 15,20" fill="#FF5252"/>
+        <polygon points="20,37 25,20 15,20" fill="#E8F0FB"/>
+        <circle cx="20" cy="20" r="3" fill="#0A1628" stroke="#FFC400" stroke-width="1.6"/>
+        <text x="20" y="11" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">N</text>
+      </svg>
+    </button>
+      <button class="fab main" onclick="focusSearch()"><svg width="28" height="28" viewBox="0 0 24 24" fill="#10182B"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></button>
+    </div>
+    <button class="fab" id="map-full-btn" onclick="toggleMapFull()" aria-label="Poora map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="map-exit" onclick="toggleMapFull()">&#10005; Map band karein</button>
+    <div class="zoom-fabs">
+      <button onclick="mapZoom(1)" aria-label="Zoom in">+</button>
+      <button onclick="mapZoom(-1)" aria-label="Zoom out">&minus;</button>
+    </div>
+    <div class="layer-panel" id="layer-panel">
+      <div class="t">Google Maps style</div>
+      <button class="layer-opt on" id="layer-roadmap" onclick="setBaseLayer('roadmap')"><span class="sw" style="background:linear-gradient(135deg,#0E2347,#FFC400)"></span><span id="layer-roadmap-label">Map (Night)</span></button>
+      <button class="layer-opt" id="layer-satellite" onclick="setBaseLayer('satellite')"><span class="sw" style="background:linear-gradient(135deg,#12351F,#7A9B4E)"></span>Satellite</button>
+      <button class="layer-opt" id="layer-hybrid" onclick="setBaseLayer('hybrid')"><span class="sw" style="background:linear-gradient(135deg,#12351F,#FFC400)"></span>Hybrid</button>
+      <button class="layer-opt" id="layer-traffic" onclick="toggleTraffic()"><span class="sw" style="background:linear-gradient(90deg,#2ECC71,#FFC400,#FF5252)"></span>Traffic <span id="traffic-state" style="margin-left:auto">OFF</span></button>
+    </div>
+  </div>
+
+  <!-- HOME SHEET (photo) -->
+  <div class="sheet" id="sheet-home">
+    <div class="grab-wrap" data-sheet="sheet-home"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-home" onclick="toggleSheet('sheet-home',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="search-pill">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="search" placeholder="Kahan jana hai?" enterkeyhint="search">
+      <button class="mic-btn" id="mic-btn" onclick="startVoiceSearch()" aria-label="Voice search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#10182B"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0h-2.2a4.8 4.8 0 0 1-9.6 0zM11 18h2v3h-2z"/></svg></button>
+    </div>
+    <div id="search-results"></div>
+    <div id="g-preview" style="display:none">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="g-badge">Google Maps</span>
+        <div style="flex:1;min-width:0"><div id="g-title" style="font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Jagah</div>
+        <div id="g-sub" style="color:var(--muted);font-size:13px">Google Map preview</div></div>
+        <button class="g-preview-btn" id="g-toggle" onclick="toggleGooglePreview()">Preview kholein</button>
+      </div>
+      <div id="g-body" style="display:none">
+        <div style="height:12px"></div>
+        <iframe id="g-frame" title="Google Maps" loading="lazy"></iframe>
+        <div class="g-actions">
+          <button class="primary" onclick="googleRouteHere()">PathMate route banayein</button>
+          <button class="ghost" onclick="openInGoogle()">Google par kholein</button>
+        </div>
+        <div class="g-actions">
+          <button class="ghost" onclick="sharePlace()">Share karein</button>
+          <button class="ghost" onclick="closeGoogleSheet()">Band karein</button>
+        </div>
+      </div>
+    </div>
+    <div class="mode-toggle">
+      <button id="tg-night" onclick="setMode('night')">&#9790; Night Route <span id="tg-night-check">&#10003;</span></button>
+      <button id="tg-day" onclick="setMode('day')">&#9728; Day Route <span id="tg-day-check" style="display:none">&#10003;</span></button>
+    </div>
+    <div class="transport-toggle"><button id="tm-home-walk" onclick="setTransport('walk')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="4" r="1.8" fill="currentColor" stroke="none"/><path d="M13 7l-2.5 4L13 14l1 5M10.5 11L7 13M13 14l-3 2-1 5M12.5 8.5L16 10l2 2"/></svg>Paidal</button><button id="tm-home-bike" onclick="setTransport('bike')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5L10 9h4l4.5 7.5M10 9L8.5 6H6M14 9l-2 7.5"/></svg>Bike</button><button id="tm-home-car" onclick="setTransport('car')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16M4 16h16M4 16v3M20 16v3"/><circle cx="7.5" cy="16.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16.5" r="1.4" fill="currentColor" stroke="none"/></svg>Gaari</button></div>
+    <div class="chip-row">
+      <span class="chip" id="net-chip">&#9729; Offline ready <span class="live-dot"></span></span>
+      <span class="chip" id="track-chip">Family tracking <b id="track-state" style="color:var(--muted)">OFF</b></span>
+      <span class="chip" id="gps-chip">GPS dhoondh rahe hain&hellip;</span>
+    </div>
+    <div class="mini-cards">
+      <div class="mini-card" onclick="safeStreetsInfo()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="t">Safe Streets</div><div class="s" id="pin-count">pins map par</div></div>
+      <div class="mini-card" onclick="focusSearch()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div class="t" id="eta-card-t">ETA</div><div class="s" id="eta-card-s">manzil chunein</div></div>
+      <div class="mini-card" onclick="shareTrip()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>
+        <div class="t">Share Trip</div><div class="s">Live location</div></div>
+    </div>
+    <div class="section-head"><span class="t">Suggested Places</span><a class="link" onclick="focusSearch()">See all</a></div>
+    <div class="place-card" onclick="googlePlace('Sea View Beach Clifton Karachi',24.7930,67.0430,'Sea View Beach',true)">
+      <div class="place-thumb" style="background:linear-gradient(135deg,#123A6B,#0B1E3A)">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.8"><path d="M2 17c2.5-2 5-2 7.5 0S14.5 19 17 17s3.5-1.6 5-.6M2 21c2.5-2 5-2 7.5 0S14.5 23 17 21s3.5-1.6 5-.6"/><circle cx="17" cy="7" r="3.4"/></svg></div>
+      <div><div class="t">Sea View Beach</div><div class="s">Clifton</div></div><span class="chev">&#8250;</span></div>
+    <div class="place-card" onclick="googlePlace('Dolmen Mall Clifton Karachi',24.8022,67.0302,'Dolmen Mall Clifton',true)">
+      <div class="place-thumb" style="background:linear-gradient(135deg,#3A2A10,#141021)">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.8"><path d="M4 21V8l5-4v17M9 21V11l6-3v13M15 21v-8l5 2v6M2 21h20"/></svg></div>
+      <div><div class="t">Dolmen Mall</div><div class="s">DHA / Clifton</div></div><span class="chev">&#8250;</span></div>
+    <p class="muted small">Ya map par kahin bhi tap karein — wahan tak ke 3 rastay asal sadkon par banenge.</p>
+  </div>
+
+  <!-- ROUTES SHEET (photo: Choose Your Route) -->
+  <div class="sheet" id="sheet-routes" style="display:none">
+    <div class="grab-wrap" data-sheet="sheet-routes"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-routes" onclick="toggleSheet('sheet-routes',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="routes-head">
+      <div><div class="t">Choose Your Route</div><div class="s">3 options &bull; Based on live conditions</div></div>
+      <span class="live-chip"><i></i> Live</span>
+    </div>
+    <div class="mode-toggle">
+      <button id="tg-night2" onclick="setMode('night')">&#9790; Night Route</button>
+      <button id="tg-day2" onclick="setMode('day')">&#9728; Day Route</button>
+    </div>
+    <div class="transport-toggle"><button id="tm-routes-walk" onclick="setTransport('walk')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="4" r="1.8" fill="currentColor" stroke="none"/><path d="M13 7l-2.5 4L13 14l1 5M10.5 11L7 13M13 14l-3 2-1 5M12.5 8.5L16 10l2 2"/></svg>Paidal</button><button id="tm-routes-bike" onclick="setTransport('bike')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5L10 9h4l4.5 7.5M10 9L8.5 6H6M14 9l-2 7.5"/></svg>Bike</button><button id="tm-routes-car" onclick="setTransport('car')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16M4 16h16M4 16v3M20 16v3"/><circle cx="7.5" cy="16.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16.5" r="1.4" fill="currentColor" stroke="none"/></svg>Gaari</button></div>
+    <div id="routes-list"><p class="muted">Rastay bana rahe hain&hellip;</p></div>
+    <button class="btn btn-yellow" id="btn-start-nav" onclick="startJourney()" style="display:none">Start Navigation <span class="arr">&#8594;</span></button>
+    <div class="route-actions" id="route-actions" style="display:none">
+      <button onclick="openGoogleNav()">Google Maps navigation</button>
+      <button onclick="shareTrip()">Share trip</button>
+    </div>
+    <div class="center-link"><a class="link" onclick="closeRoutes()">&#8592; Wapas home</a></div>
+  </div>
+
+  <!-- TRACKING SHEET (photo: GharWala Mode) -->
+  <div class="sheet" id="sheet-track" style="display:none">
+    <div class="grab-wrap" data-sheet="sheet-track"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-track" onclick="toggleSheet('sheet-track',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="track-head">
+      <button class="back-btn" onclick="navTo('home')">&#8249;</button>
+      <div style="flex:1"><div class="t">GharWala Mode</div><div class="s">Family tracking &bull; Live location</div></div>
+      <span class="chip yellow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg> Family Safe</span>
+    </div>
+    <div class="status-card">
+      <div class="avatar" id="fam-avatar" style="width:66px;height:66px;flex-basis:66px;font-size:25px">F</div>
+      <div><div class="name" id="fam-name">Family</div>
+        <div class="eta" id="fam-eta">location ka intezaar hai</div></div>
+      <div class="eta-box"><div class="n" id="fam-eta-n">--</div><div class="l">ETA</div>
+        <div class="progress"><i id="fam-progress" style="width:0%"></i></div></div>
+    </div>
+    <div class="two-chips">
+      <div class="info-chip"><b id="fam-updated">Location updated</b><div class="s" id="fam-updated-s">abhi koi SMS nahi aaya</div></div>
+      <div class="info-chip sms" id="sms-mode-chip">SMS mode: data off,<br>tracking still on &#9889;</div>
+    </div>
+    <div class="battery-card">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><rect x="2.5" y="8" width="17" height="9" rx="2.5"/><path d="M22 11v3"/><rect id="bat-fill" x="5" y="10.5" width="0" height="4" fill="#FFC400" stroke="none"/></svg>
+      <div><div style="color:var(--muted);font-size:13px">Battery</div><div style="font-size:21px;font-weight:800" id="bat-pct">--%</div></div>
+      <div style="flex:1"><div class="progress" style="width:100%"><i id="bat-bar" style="width:0%"></i></div>
+        <div class="s" style="color:var(--muted);font-size:12.5px;margin-top:6px" id="bat-label">family member ki battery</div></div>
+    </div>
+    <div class="banner-yellow" id="way-banner">
+      <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></div>
+      <div><div class="t" id="way-title">Family tracking band hai</div><div class="s" id="way-sub">Tracking ON karein, ghar walay be-fikar rahenge</div></div>
+      <div class="go">&#8250;</div>
+    </div>
+    <div class="section-head"><span class="t">Trusted Contact</span><a class="link" onclick="document.getElementById('trusted').focus()">Number badlein &#8250;</a></div>
+    <div id="trusted-saved"><p class="muted small">Abhi koi trusted contact save nahi hai. Neeche ghar walay ka number likhein — tracking ON karte hi wohi number save ho jayega aur location usi ko jayegi.</p></div>
+    <label>Ghar walay ka mobile number (jisay location jayegi)</label>
+    <div class="field"><span class="pk-flag"><span class="flag"><i></i><b>&#9770;</b></span>+92</span>
+      <input id="trusted" type="tel" placeholder="300 1234567"></div>
+    <div class="checkrow"><input type="checkbox" id="track-consent"><span>Main raazi hun ke meri location internet waves se live aur har 5 minute mein SMS se is number par jaye. Data off honay par SMS lagega — package na ho to SIM se paisay kat sakte hain.</span></div>
+    <div class="chip-row"><span class="chip" id="last-sent">Abhi tak location nahi bheji</span></div>
+    <div class="sms-card" id="sms-card">
+      <div class="row"><span class="k">SMS permission</span><span class="v" id="sms-perm">check ho raha hai…</span></div>
+      <div class="row"><span class="k">SIM</span><span class="v" id="sms-sim-label">Default SIM</span></div>
+      <select id="sms-sim" onchange="pickSim(this.value)"><option value="-1">Default SIM (phone ki setting)</option></select>
+      <div class="row" style="margin-top:8px"><span class="k">Aakhri SMS</span><span class="v" id="sms-last">Abhi tak SMS nahi bheja</span></div>
+      <div id="sms-fallback" style="display:none">
+        <p class="muted small" style="margin:10px 0 0">SMS nahi ja raha? Balance/package check karein — ya in tareeqon se location bhejein:</p>
+        <div class="fallback-row">
+          <button onclick="fallbackSmsApp()">SMS app se bhejein</button>
+          <button onclick="fallbackWhatsApp()">WhatsApp par bhejein</button>
+          <button onclick="fallbackCopy()">Location copy karein</button>
+          <button onclick="retrySmsNow()">Dobara try karein</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="waves-card" id="waves-card">
+      <div class="waves-head"><span class="wave-dot" id="wave-dot"></span>
+        <div class="t">Live Waves <span style="color:var(--muted);font-size:12.5px;font-weight:700">internet backup channel</span></div>
+        <span class="chip" id="wave-state">Band hai</span></div>
+      <div class="waves-note" style="margin-top:8px">SMS fail ho jaye to bhi location <b style="color:#fff">internet waves</b> se har 30 second mein live jayegi. Ghar walay apni PathMate app mein ye code daalein, aap map par live dikhenge.</div>
+      <div class="waves-code"><div class="code" id="wave-code">------</div>
+        <button onclick="copyWaveCode()">Copy</button><button onclick="shareWaveCode()">Share</button></div>
+      <div class="waves-join"><input id="wave-join" maxlength="6" placeholder="CODE" autocomplete="off">
+        <button onclick="joinWaveCode()">Join karein</button></div>
+      <div class="channel-line" id="channel-line">Channel: SMS ready hai</div>
+      <div class="waves-note">Note: ye muft public broker hai — <b style="color:#fff">code hi chaabi hai</b>, kisi ajnabi ko code mat dein. Sirf apne ghar walon ko dein.</div>
+    </div>
+    <div class="radio-card" id="radio-card">
+      <div class="radio-head"><span class="radio-dot" id="radio-dot"></span>
+        <div class="t">Radio Packet Mode <span style="color:var(--muted);font-size:12.5px;font-weight:700">Bluetooth backup — net/SMS ke baghair</span></div>
+        <span class="chip" id="radio-state">Band hai</span></div>
+      <div class="waves-note" style="margin-top:8px">Net bhi na ho aur SMS bhi na jaye to location <b style="color:#fff">Bluetooth radio packets</b> mein travel karegi. <b style="color:#fff">Pairing nahi chahiye, connection nahi chahiye</b> — bhejne walay ko sirf Bluetooth ON rakhna hai, PathMate peeche se packet broadcast karti rahegi.</div>
+      <div class="radio-toggles">
+        <button id="radio-broadcast-btn" onclick="toggleRadioBroadcast()">Broadcast<br>OFF</button>
+        <button id="radio-scan-btn" onclick="toggleRadioScan()">Scan<br>OFF</button>
+        <button id="radio-relay-btn" onclick="toggleRadioRelay()">Mesh Relay<br>ON</button>
+      </div>
+      <div class="radio-row"><span class="k">Bluetooth</span><span class="v" id="radio-bt">check ho raha hai…</span></div>
+      <div class="radio-row"><span class="k">Aakhri packet mila</span><span class="v" id="radio-last">Abhi koi radio packet nahi mila</span></div>
+      <div class="waves-note">Note: sach ye hai: packet <b style="color:#fff">parhne</b> ke liye ghar walay ke paas PathMate (ya BLE scanner app) hona chahiye — sirf Bluetooth khula honay se aam phone packet nahi parh sakta. Range takreeban <b style="color:#fff">10–50 meter</b> hai, deewaron par kam. Mesh Relay ON ho to beech wala PathMate phone packet aagay bhej deta hai (zyada se zyada 3 hops), is se range barh jati hai.</div>
+      <button class="sos-btn" id="sos-btn" onclick="toggleSos()">SOS — Madad chahiye</button>
+      <div class="waves-note">SOS dabane se radio packet + internet waves + SMS, teeno se madad ka signal jayega.</div>
+    </div>
+    <button class="btn btn-yellow" id="btn-track" onclick="toggleTracking()">Tracking ON karein <span class="arr">&#8594;</span></button>
+    <button class="btn btn-ghost" onclick="sendLocationSms(true)">Abhi ek location SMS bhejein</button>
+    <button class="btn btn-ghost" onclick="sendReached()">Ghar pohnch gaya — SMS bhejein</button>
+  </div>
+
+  <!-- REPORT SHEET (photo: Report karein) -->
+  <div class="sheet" id="sheet-report" style="display:none">
+    <div class="grab-wrap" data-sheet="sheet-report"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-report" onclick="toggleSheet('sheet-report',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="track-head">
+      <button class="back-btn" onclick="navTo('home')">&#8249;</button>
+      <div style="flex:1"><div class="t">Report karein</div><div class="s">Apne aas-paas ki issue ko mark karein</div></div>
+      <span class="chip" id="loc-on-chip">Location <b style="color:var(--yellow)">ON</b></span>
+    </div>
+    <div class="loc-card">
+      <svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#FFC400"/><circle cx="12" cy="10" r="2.8" fill="#10182B"/></svg>
+      <div style="flex:1"><div class="t" id="report-loc-t">Meri GPS location</div>
+        <div class="s" id="report-loc">Map par tap karke jagah badal sakte hain</div></div>
+      <a class="link" onclick="changeReportPlace()">Change</a>
+    </div>
+    <div class="section-head" style="margin-top:6px"><span class="t">Kya report karna hai?</span><span style="color:var(--muted);font-size:13.5px">1 select karein</span></div>
+    <div class="report-grid" id="report-grid"></div>
+    <div class="loc-card" id="report-summary" style="display:none">
+      <div style="flex:1"><div class="t" id="report-summary-t"></div><div class="s">Map aur route scoring mein foran shamil ho jayegi</div></div>
+      <span style="color:var(--muted)">Edit &#8250;</span>
+    </div>
+    <button class="btn btn-yellow" onclick="submitReport()" style="border-radius:999px">Report bhejein <span class="arr">&#8594;</span></button>
+    <p class="muted small" style="text-align:center">&#9729; Offline save ho jayega, net aate hi sync</p>
+  </div>
+
+
+  <!-- PROFILE SHEET (v7: profile icon yahan lata hai, logout nahi) -->
+  <div class="sheet" id="sheet-profile" style="display:none">
+    <div class="grab-wrap" data-sheet="sheet-profile"><div class="grab"></div><button type="button" class="sheet-min-btn" data-min-sheet="sheet-profile" onclick="toggleSheet('sheet-profile',event)" aria-label="Sheet minimize ya expand karein">&#8964; Minimize</button><span class="grab-hint"><span class="grab-chev">&#8964;</span> Neeche swipe / tap — poora map</span></div>
+    <div class="track-head">
+      <button class="back-btn" onclick="navTo('home')">&#8249;</button>
+      <div style="flex:1"><div class="t">Profile</div><div class="s">Aapka PathMate account</div></div>
+      <span class="chip yellow" id="profile-ver-chip">v25.0.0</span>
+    </div>
+    <div class="profile-hero">
+      <div class="profile-av" id="profile-av">P</div>
+      <div style="flex:1;min-width:0">
+        <div class="profile-name" id="profile-name">PathMate User</div>
+        <div class="profile-sub" id="profile-email">—</div>
+        <div class="profile-sub" id="profile-phone"></div>
+      </div>
+    </div>
+    <div class="profile-rows">
+      <div class="profile-row"><span class="k">Transport mode</span><span class="v" id="profile-transport">Paidal</span></div>
+      <div class="profile-row"><span class="k">Route mode</span><span class="v" id="profile-daynight">Night Safe</span></div>
+      <div class="profile-row"><span class="k">Trusted contact</span><span class="v" id="profile-trusted">set nahi hai</span></div>
+      <div class="profile-row"><span class="k">Voice navigation</span><button type="button" class="profile-voice-btn" id="profile-voice-toggle" onclick="toggleVoiceNav(event)">ON</button></div>
+      <div class="profile-row"><span class="k">App version</span><span class="v" id="profile-version">25.0.0</span></div>
+    </div>
+    <button class="btn btn-yellow" onclick="navTo('track')">Family Tracking <span class="arr">&#8594;</span></button>
+    <button class="btn btn-ghost" onclick="navTo('report')">Report karein</button>
+    <button class="btn btn-danger" id="profile-logout-btn" onclick="askLogout()">Logout</button>
+  </div>
+
+  <div class="bottomnav">
+    <button id="nav-home" class="on" onclick="navTo('home')">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Home</button>
+    <button id="nav-report" onclick="navTo('report')">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Explore</button>
+    <button id="nav-track" onclick="navTo('track')">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Trips</button>
+    <button id="nav-profile" onclick="navTo('profile')">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </div>
+</div>
+
+
+<div class="modal-wrap" id="logout-modal">
+  <div class="modal-card">
+    <div class="t">Logout karein?</div>
+    <div class="s">Aap PathMate se logout ho jayenge. Family tracking aur saved session band ho jayega, dobara login karna hoga.</div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeLogout()">Nahi, rehne dein</button>
+      <button class="confirm" onclick="confirmLogout()">Haan, logout</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
