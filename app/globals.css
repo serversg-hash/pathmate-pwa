@@ -491,3 +491,61 @@ html,body{overflow-x:hidden}
 /* Safety: app sheets mein koi default safed button na aaye */
 .sheet button,.gsheet button,.modal-card button{font-family:inherit}
 .sheet button:not([class]),.gsheet button:not([class]){background:#0B1E3A;color:#E8F0FB;border:1.5px solid #2A4A7F;border-radius:12px;padding:12px 14px;font-weight:800;cursor:pointer}
+
+/* ===== REFINE: homepage hero PSI, judges section, polish =====
+   Contrast: faint text halka tha, uthaya gaya. Buttons ki unchai ek
+   jaisi (48px, bara 56px). Anchor scroll sticky nav ke neeche na chhupe. */
+.pm-home{--pm-faint:#8CA3C4}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.pm-home section[id]{scroll-margin-top:84px}
+.pm-btn{min-height:48px;line-height:1.2;text-align:center}
+.pm-btn-lg{min-height:56px}
+.pm-nav-cta .pm-btn{min-height:44px;padding:9px 18px;font-size:14.5px}
+.pm-card p{font-size:14px;line-height:1.65}
+.pm-card h3{font-size:17px}
+.pm-unique-note{color:var(--pm-muted)}
+.pm-live-btn{min-height:48px}
+.pm-code-form .pm-btn{min-height:48px}
+.pm-code-form input{min-height:48px}
+.pm-loading{padding:24px;text-align:center;line-height:1.6}
+.pm-loading .pm-retry{min-height:48px}
+
+/* Hero: Masla / Hal / Asar — teen saaf lines CTA se pehle */
+.pm-psi{margin:0 0 34px;display:grid;gap:0;max-width:560px}
+.pm-psi>div{display:grid;grid-template-columns:64px 1fr;gap:16px;
+  padding:13px 0;border-top:1px solid var(--pm-line)}
+.pm-psi>div:last-child{border-bottom:1px solid var(--pm-line)}
+.pm-psi dt{color:var(--pm-yellow);font-weight:700;font-size:12px;
+  letter-spacing:.18em;text-transform:uppercase;padding-top:3px}
+.pm-psi dd{margin:0;color:var(--pm-muted);font-size:15px;line-height:1.65}
+.pm-lead{margin-bottom:30px}
+
+/* Judges section */
+.pm-judges-sub{font-family:var(--pm-serif);font-weight:600;
+  font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:52px 0 22px}
+.pm-judges-sub:first-of-type{margin-top:0}
+.pm-qa{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pm-qa article{border:1px solid var(--pm-line);border-radius:14px;padding:20px;
+  background:linear-gradient(165deg,rgba(18,44,84,.55),rgba(12,31,62,.25));min-width:0}
+.pm-qa h4{margin:0 0 10px;font-size:16.5px;font-weight:700;line-height:1.4;color:var(--pm-ink)}
+.pm-qa p{margin:0;color:var(--pm-muted);font-size:14.5px;line-height:1.7}
+.pm-table-wrap{overflow-x:auto;border:1px solid var(--pm-line);border-radius:14px;
+  background:rgba(13,30,56,.5);-webkit-overflow-scrolling:touch}
+.pm-range-table{width:100%;border-collapse:collapse;min-width:560px;font-size:14.5px}
+.pm-range-table th,.pm-range-table td{padding:15px 18px;text-align:left;
+  vertical-align:top;line-height:1.6;border-bottom:1px solid var(--pm-line)}
+.pm-range-table thead th{color:var(--pm-faint);font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase}
+.pm-range-table tbody th{color:var(--pm-ink);font-weight:650;white-space:nowrap}
+.pm-range-table td{color:var(--pm-muted)}
+.pm-range-table tbody tr:last-child th,.pm-range-table tbody tr:last-child td{border-bottom:none}
+.pm-range-table .pm-range{color:var(--pm-yellow);font-family:var(--pm-mono);
+  font-weight:700;white-space:nowrap}
+.pm-judges-note{color:var(--pm-muted);font-size:14px;line-height:1.7;
+  margin:18px 0 0;max-width:760px;border-left:2px solid rgba(255,196,0,.5);padding-left:16px}
+@media (max-width:767px){
+  .pm-qa{grid-template-columns:1fr}
+  .pm-psi>div{grid-template-columns:56px 1fr;gap:12px}
+  .pm-nav-cta .pm-btn{padding:9px 14px}
+}

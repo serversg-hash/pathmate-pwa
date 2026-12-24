@@ -136,6 +136,47 @@ const STEPS = [
   ['Family ko saath rakhein', 'Navigation awaz mein guide karegi, aur ghar walay live location dekhte rahenge — manzil par pohnchne ki khabar bhi khud jayegi.'],
 ];
 
+// Hero ke upar hi teen saaf lines: masla, hal, asar. Judge ko pehli
+// screen par hi samajh aa jaye ke PathMate kyun hai.
+const PSI = [
+  ['Masla', 'Maps sab se chota rasta deta hai — aksar andheri, sunsaan gali se. Aur net/balance khatam ho to family se rabta hi toot jata hai.'],
+  ['Hal', 'PathMate raat ko roshni+bheer, din mein chaon wala rasta deta hai, aur location chhe raaston se bhejta hai — net, SMS, WhatsApp, Bluetooth, awaz, WiFi Direct.'],
+  ['Asar', 'Paidal chalne wali larki, raat ki shift wala mazdoor, buzurg walid — safar mehfooz, aur ghar walay be-fikar, bina app install kiye.'],
+];
+
+// Judges ke sawal — privacy, range, business, scale. Har jawab imaandari
+// ke saath: jo had hai woh saaf likhi hai, chhupai nahi.
+const PRIVACY_QA = [
+  ['Location kab share hoti hai?', 'Sirf jab aap khud tracking / GharWala Mode / live link ON karein. App kholne ya rasta dekhne se location kahin nahi jati. Band karte hi share session band, aur har link ki expiry hai (default 24 ghante, zyada se zyada 7 din) — us ke baad link khud mar jata hai.'],
+  ['Location kis ko dikhti hai?', 'Sirf us ko jis ke paas aap ka 6-harf wala code / link hai. Viewer ko login nahi karna padta — ye jaan boojh kar hai, taake ammi bina app aur bina password ke location dekh saken. Is ka doosra rukh bhi saaf hai: code hi chaabi hai. Code leak ho gaya to location bhi leak — is liye code sirf family ko dein, aur shak ho to tracking band karke naya code banayein.'],
+  ['Data kahan aur kis haal mein rehta hai?', 'Online channel par location hamare MongoDB database mein rehti hai taake live link chal sake. Imaandari se: ye end-to-end encrypted nahi hai — location database mein plaintext (lat/lng number) ki surat mein hai, jaise aam location apps mein hota hai. Password kabhi plaintext nahi rehta (bcrypt hash), OTP bhi hash ho kar rehta hai aur chand ghalat koshishon par khatam ho jata hai.'],
+  ['Offline packets kitne private hain?', 'SMS aap ke apne SIM se jata hai, carrier ke paas plaintext hota hai. Bluetooth radio packet, awaz wala beacon aur QR bhi encrypted nahi hain — qareeb khara koi PathMate receiver woh packet padh sakta hai. Ye feature qareeb walon tak madad pohchane ke liye hai, chhup kar baat karne ke liye nahi. Mic sirf awaz ka level (decibel) naapta hai, recording kabhi nahi hoti.'],
+];
+
+const RANGES = [
+  ['Awaz wala beacon (Sound)', '1–3 m', '18–19 kHz tone, speaker se mic tak. Bilkul qareeb walon ke liye — maslan bheer mein family ko dhoondhna.'],
+  ['QR Location', '0.2–0.8 m', 'Screen par QR, doosra phone scan kare. Aamne saamne, bilkul offline.'],
+  ['Bluetooth radio packet (BLE)', '10–30 m', 'Ek phone se doosre tak seedha. Deewarein aur bheer range kam kar deti hain.'],
+  ['BLE mesh relay', '40–80 m', 'Beech walay PathMate phone packet aage pohchate hain (3 hops tak) — jitne zyada phone, utni zyada range.'],
+  ['WiFi Direct peer', '20–50 m', 'Bina router, do phone seedha WiFi se. BLE se zyada data, zyada range.'],
+  ['SMS', 'Jahan signal, wahan tak', 'Net/balance na ho tab bhi aam SMS se location — sheher ho ya doosra sheher.'],
+  ['Internet waves', 'Duniya bhar', 'Net ho to har 30 second mein live location family code se, kahin se bhi.'],
+];
+
+const BUSINESS = [
+  ['Safety hamesha free', 'Mehfooz rasta, SOS, family tracking aur live link — ye core kabhi paywall ke peeche nahi jayega. Jaan ki hifazat bechna hamara model nahi.'],
+  ['Future premium — family plans', 'Aage chal kar bare khandaanon ke liye premium: zyada circles, lambi location history, buzurgon ke liye khaas alerts. Jo aaj free hai woh free rahega, premium us ke upar izafa hoga.'],
+  ['Future — idaray (institutions)', 'Schools (bachon ki bus/paidal safety), companies (raat ki shift staff), delivery fleets — in ke liye dashboard aur reports wala paid plan.'],
+  ['Abhi kharcha zero', 'Aaj PathMate chalane ka kharcha zero hai: serverless hosting aur MongoDB ke free tiers, koi paid map ya SMS gateway nahi — SMS user ke apne SIM se jata hai, offline channels hawa se chalte hain.'],
+];
+
+const SCALE = [
+  ['Crowdsourced roshni ka naqsha', 'Har report pin aur har "Andhera Naapo" lux reading naqshe ko behtar banati hai. Jitne zyada log, utna asal roshni/andhera ka data — koi survey team nahi chahiye, sheher khud apna haal batata hai.'],
+  ['Mesh density se coverage', 'Bluetooth mesh ki taqat logon ki tadaad hai: gali mein zyada PathMate phone matlab packet zyada door tak relay. Coverage kharidni nahi padti, istemal se banti hai.'],
+  ['Serverless backend + MongoDB', 'Backend serverless API routes par hai aur data MongoDB mein — server sambhalna nahi padta, load barhe to khud scale hota hai, aur expire hue links ki safai khud ho jati hai.'],
+  ['Had bhi saaf hai', 'Aaj live board har chand second mein refresh (polling) hota hai — hazaaron users par ye mehenga padega. Us stage par websocket/Redis wala live channel lagega; architecture mein us ki jagah pehle se rakhi hai.'],
+];
+
 function DownloadIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -147,7 +188,7 @@ function DownloadIcon() {
 
 // APK download — asal file check karke size dikhata hai; file na ho to
 // button band + saaf wajah, fake download kabhi nahi.
-function ApkButton({ className = '', label = 'Android APK' }) {
+function ApkButton({ className = '', label = 'Android APK', variant = 'pm-btn-outline' }) {
   const [state, setState] = useState('checking'); // checking | ready | missing
   const [sizeMb, setSizeMb] = useState('');
   const [clicked, setClicked] = useState(false);
@@ -167,7 +208,7 @@ function ApkButton({ className = '', label = 'Android APK' }) {
 
   if (state === 'missing') {
     return (
-      <button type="button" className={'pm-btn pm-btn-outline ' + className} onClick={check} title="APK file abhi server par nahi mili — dobara check karein">
+      <button type="button" className={'pm-btn ' + variant + ' ' + className} onClick={check} title="APK file abhi server par nahi mili — dobara check karein">
         <DownloadIcon /> APK abhi available nahi — dobara check karein
       </button>
     );
@@ -176,7 +217,7 @@ function ApkButton({ className = '', label = 'Android APK' }) {
     <a
       href="/PathMate.apk"
       download="PathMate.apk"
-      className={'pm-btn pm-btn-outline ' + className}
+      className={'pm-btn ' + variant + ' ' + className}
       aria-disabled={state === 'checking'}
       onClick={() => { setClicked(true); setTimeout(() => setClicked(false), 4000); }}
     >
@@ -250,10 +291,11 @@ export default function HomePage() {
           <a href="#features">Features</a>
           <a href="#how">Kaise kaam karta hai</a>
           <a href="#live">Live link</a>
+          <a href="#judges">Judges ke sawal</a>
         </nav>
         <div className="pm-nav-cta">
           <Link href="/login" className="pm-btn pm-btn-ghost">Login</Link>
-          <Link href="/app" className="pm-btn pm-btn-yellow">Open App</Link>
+          <ApkButton variant="pm-btn-yellow" label="APK download" />
         </div>
       </header>
 
@@ -267,12 +309,21 @@ export default function HomePage() {
               raat ko roshni aur bheer wala, din mein chaon wala — aur ghar walon tak
               aap ki live location, chahe net band ho ya balance khatam.
             </p>
+            <dl className="pm-psi">
+              {PSI.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="pm-hero-cta">
-              <Link href="/app" className="pm-btn pm-btn-yellow pm-btn-lg">App kholein</Link>
-              <ApkButton className="pm-btn-lg" />
+              <ApkButton variant="pm-btn-yellow" className="pm-btn-lg" label="Android APK download karein" />
+              <Link href="/app" className="pm-btn pm-btn-outline pm-btn-lg">Live demo kholein</Link>
             </div>
             <p className="pm-hero-note">
-              Browser mein foran kholein, ya Android APK install karein.{' '}
+              Poori taqat Android app mein hai — Bluetooth, awaz, SMS sab wahan chalte hain.
+              Browser wala live demo bina install kiye foran khulta hai.{' '}
               <Link href="/signup">Account banayein</Link>
             </p>
           </div>
@@ -433,13 +484,75 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="pm-section pm-judges" id="judges">
+        <SectionHead
+          no="05"
+          label="Judges ke sawal"
+          title="Sakht sawal, seedhay jawab"
+          lead="Privacy kya hai, har channel kitni door jata hai, paisa kahan se aayega, aur ye bare paimane par chalega kaise — chaaron jawab yahin hain, hadood samait."
+        />
+
+        <h3 className="pm-judges-sub">Privacy — location kab, kis ko, aur kitni mehfooz?</h3>
+        <div className="pm-qa">
+          {PRIVACY_QA.map(([q, a]) => (
+            <article key={q}>
+              <h4>{q}</h4>
+              <p>{a}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="pm-judges-sub">Har channel ki range kitni hai?</h3>
+        <div className="pm-table-wrap">
+          <table className="pm-range-table">
+            <thead>
+              <tr><th scope="col">Channel</th><th scope="col">Range</th><th scope="col">Kab kaam aata hai</th></tr>
+            </thead>
+            <tbody>
+              {RANGES.map(([name, range, note]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td className="pm-range">{range}</td>
+                  <td>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="pm-judges-note">
+          Ye aam halaat ki range hai — deewarein, bheer, phone ka model aur mausam isay kam ya
+          zyada kar sakte hain. Isi liye ek channel par bharosa nahi: net band ho to SMS,
+          woh bhi na ho to Bluetooth/awaz/WiFi — jo raasta khula ho, location usi se jati hai.
+        </p>
+
+        <h3 className="pm-judges-sub">Business model — paisa kahan se aayega?</h3>
+        <div className="pm-grid">
+          {BUSINESS.map(([t, d]) => (
+            <article className="pm-card" key={t}>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="pm-judges-sub">Scale — bare paimane par chalega kaise?</h3>
+        <div className="pm-grid">
+          {SCALE.map(([t, d]) => (
+            <article className="pm-card" key={t}>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="pm-cta">
         <img src="/logo.png" alt="PathMate" />
         <h2>Aaj raat ka safar mehfooz banayein</h2>
         <p>Browser mein kholein ya phone par install karein — PathMate PWA hai, app store ki zaroorat nahi. Android ke liye APK bhi hazir hai.</p>
         <div className="pm-hero-cta">
-          <Link href="/app" className="pm-btn pm-btn-yellow pm-btn-lg">Open App</Link>
-          <ApkButton className="pm-btn-lg" label="Android APK download" />
+          <ApkButton variant="pm-btn-yellow" className="pm-btn-lg" label="Android APK download karein" />
+          <Link href="/app" className="pm-btn pm-btn-outline pm-btn-lg">Live demo kholein</Link>
           <Link href="/login" className="pm-btn pm-btn-ghost pm-btn-lg">Login karein</Link>
         </div>
       </section>
@@ -463,6 +576,7 @@ export default function HomePage() {
             <a href="#features">Features</a>
             <a href="#how">Kaise kaam karta hai</a>
             <a href="#live">Live link</a>
+            <a href="#judges">Judges ke sawal</a>
           </nav>
         </div>
         <div className="pm-footer-base">

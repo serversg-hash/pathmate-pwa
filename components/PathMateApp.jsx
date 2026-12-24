@@ -61,9 +61,12 @@ export default function PathMateApp({ initialScreen }) {
           {!failed && <div className="pm-spinner" aria-hidden="true" />}
           <div>{failed ? 'App load nahi ho saka — internet check karein' : 'PathMate load ho raha hai…'}</div>
           {failed && (
-            <button type="button" className="pm-retry" onClick={() => window.location.reload()}>
-              Dobara try karein
-            </button>
+            <>
+              <button type="button" className="pm-retry" onClick={() => window.location.reload()}>
+                Dobara try karein
+              </button>
+              <a href="/" style={{ color: '#FFC400', fontWeight: 700 }}>PathMate home par wapas jayein</a>
+            </>
           )}
         </div>
       )}

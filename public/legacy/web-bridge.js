@@ -12,6 +12,89 @@
   }
   function toastSafe(m) { if (window.toast) window.toast(m); }
 
+  // ---- Permission pehle samjhao, phir mango ----
+  // Browser ka achanak prompt log "Block" kar dete hain. Pehle apni
+  // zuban mein wajah batao, user khud "Allow karein" dabaye tab hi
+  // asal browser permission mangi jati hai. "Abhi nahi" par 30 second
+  // tak dobara tang nahi karte.
+  var permSnooze = {};
+  function explainPermission(kind, title, body, allowLabel, onAllow, onDecline) {
+    if (document.getElementById('pm-perm-banner')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'pm-perm-banner';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-label', title);
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,10,22,.66);padding:18px;box-sizing:border-box';
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#0D1E38;border:1px solid #2A4A7F;border-radius:18px;padding:22px;max-width:440px;width:100%;box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#EDF2FA;box-shadow:0 24px 60px rgba(0,0,0,.5)';
+    var h = document.createElement('div');
+    h.textContent = title;
+    h.style.cssText = 'font-size:19px;font-weight:800;line-height:1.35;margin-bottom:10px';
+    var b = document.createElement('div');
+    b.textContent = body;
+    b.style.cssText = 'color:#B9CBE6;font-size:15px;line-height:1.65;margin-bottom:20px';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';
+    var allow = document.createElement('button');
+    allow.type = 'button';
+    allow.textContent = allowLabel;
+    allow.style.cssText = 'flex:1 1 160px;min-height:52px;background:#FFC400;color:#10182B;border:0;border-radius:12px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit';
+    var later = document.createElement('button');
+    later.type = 'button';
+    later.textContent = 'Abhi nahi';
+    later.style.cssText = 'flex:1 1 120px;min-height:52px;background:transparent;color:#FFC400;border:1.5px solid #FFC400;border-radius:12px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit';
+    allow.onclick = function () { wrap.remove(); onAllow(); };
+    later.onclick = function () {
+      permSnooze[kind] = Date.now();
+      wrap.remove();
+      if (onDecline) onDecline();
+    };
+    row.appendChild(allow);
+    row.appendChild(later);
+    card.appendChild(h);
+    card.appendChild(b);
+    card.appendChild(row);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    allow.focus();
+  }
+  function permSnoozed(kind) {
+    return permSnooze[kind] && Date.now() - permSnooze[kind] < 30000;
+  }
+  // Permission ki haalat: granted par seedha shuru, denied par settings
+  // ki hidayat, prompt par pehle explainer. API na ho to session mein
+  // ek dafa explainer, phir seedha.
+  function withPermission(kind, title, body, allowLabel, begin, onDecline, deniedMsg) {
+    var flag = 'pm_perm_' + kind;
+    function explain() {
+      if (permSnoozed(kind)) { if (onDecline) onDecline(); return; }
+      explainPermission(kind, title, body, allowLabel, function () {
+        try { sessionStorage.setItem(flag, '1'); } catch (e) {}
+        begin();
+      }, onDecline);
+    }
+    var queried = false;
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        queried = true;
+        navigator.permissions.query({ name: kind }).then(function (st) {
+        if (st.state === 'granted') begin();
+        else if (st.state === 'denied') { toastSafe(deniedMsg); if (onDecline) onDecline(); }
+        else explain();
+        }).catch(function () {
+          var seen = false;
+          try { seen = sessionStorage.getItem(flag) === '1'; } catch (e) {}
+          if (seen) begin(); else explain();
+        });
+      } catch (e) { queried = false; }
+    }
+    if (!queried) {
+      var seen2 = false;
+      try { seen2 = sessionStorage.getItem(flag) === '1'; } catch (e) {}
+      if (seen2) begin(); else explain();
+    }
+  }
+
   window.Android = {
     // ---- session / profile (localStorage, asal user web-overrides API se lata hai) ----
     hasSession: function () { return !!localStorage.getItem('pm_token'); },
@@ -37,12 +120,28 @@
     startGps: function () {
       if (!navigator.geolocation) { toastSafe('Is browser mein GPS nahi hai'); return; }
       if (gpsWatch != null) return;
-      gpsWatch = navigator.geolocation.watchPosition(
-        function (p) {
-          if (window.onGps) window.onGps(p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20, p.coords.heading || -1, p.coords.speed || 0);
-        },
-        function () { toastSafe('Location permission allow karein taake map aapko follow kare'); },
-        { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 }
+      function begin() {
+        if (gpsWatch != null) return;
+        gpsWatch = navigator.geolocation.watchPosition(
+          function (p) {
+            if (window.onGps) window.onGps(p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20, p.coords.heading || -1, p.coords.speed || 0);
+          },
+          function (err) {
+            if (err && err.code === 1) toastSafe('Location band hai — browser settings mein is site ke liye Location allow karein, phir map aapko follow karega');
+            else if (err && err.code === 3) toastSafe('GPS signal slow hai — khuli jagah par kharay hon, location khud aa jayegi');
+            else toastSafe('Location abhi nahi mil rahi — GPS on karke dobara try karein');
+          },
+          { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 }
+        );
+      }
+      withPermission(
+        'geolocation',
+        'Location kyun chahiye?',
+        'PathMate aap ki location se mehfooz rasta banata hai aur map ko aap ke saath chalata hai. Location sirf tab family ko jati hai jab aap khud tracking on karein — rasta dekhne se kahin share nahi hoti.',
+        'Location allow karein',
+        begin,
+        function () { toastSafe('Theek hai — bina location ke rasta nahi banega. Jab chahiye ho, route dobara mangwayein'); },
+        'Location band hai — browser settings mein is site ke liye Location allow karein'
       );
     },
 
@@ -123,6 +222,18 @@
     startVoice: function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { if (window.__voiceCb) window.__voiceCb('', 'Is browser mein voice search nahi hai — naam likh kar search karein', true); return; }
+      withPermission(
+        'microphone',
+        'Mic kyun chahiye?',
+        'Mic sirf jagah ka naam sunne ke liye hai — maslan "Dolmen Mall". Awaaz record ya save nahi hoti, sirf naam search box mein likha jata hai.',
+        'Mic allow karein',
+        function () { window.Android._beginVoice(SR); },
+        function () { if (window.__voiceCb) window.__voiceCb('', 'Mic band rakha hai — jagah ka naam likh kar search karein', true); },
+        'Mic band hai — browser settings mein is site ke liye Microphone allow karein'
+      );
+    },
+    _beginVoice: function (SR) {
+      toastSafe('Sun rahe hain… jagah ka naam bolein, maslan: Dolmen Mall');
       var rec = new SR();
       rec.lang = 'ur-PK'; rec.interimResults = true; rec.maxAlternatives = 3;
       rec.onresult = function (e) {

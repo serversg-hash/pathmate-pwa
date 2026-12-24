@@ -155,7 +155,6 @@ function startVoiceSearch(){
     _voiceListening=true;
     var b=$('mic-btn');if(b)b.classList.add('listening');
     $('search').placeholder='Sun rahe hain… bolein';
-    toast('Sun rahe hain… jagah ka naam bolein, maslan: Dolmen Mall');
     Android.startVoice();
   }catch(e){
     _voiceListening=false;
