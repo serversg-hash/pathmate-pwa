@@ -15,7 +15,7 @@ const FEATURES = [
   },
   {
     title: 'Family hamesha saath',
-    text: 'GharWala Mode mein family ko live location, ETA aur battery dikhti hai. Chaar raastay hain — internet waves, SMS, WhatsApp aur Bluetooth radio packet.',
+    text: 'GharWala Mode mein family ko live location, ETA aur battery dikhti hai. Chhe raastay hain — internet waves, SMS, WhatsApp, Bluetooth radio packet, awaz wala beacon aur WiFi Direct.',
     icon: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1.2-3.4 3.8-5 6.5-5s5.3 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M17.8 15.4c1.8.7 3.1 2.2 3.7 4.6" /></>,
   },
   {
@@ -40,6 +40,67 @@ const CHANNELS = [
   ['SMS backup', 'Net band ho jaye to har 5 minute mein SMS se location jati hai.'],
   ['WhatsApp', 'SMS bhi na jaye to ek tap par WhatsApp par location bhej dein.'],
   ['Bluetooth radio packet', 'Sab band ho to sirf Bluetooth on rakho — location packet ban kar aas paas walon tak, SOS bhi isi se.'],
+  ['Awaz wala beacon', '18–19 kHz ultrasonic tone mein location speaker se doosre phone ke mic tak — bina net, bina SIM, kuch meters tak.'],
+  ['WiFi Direct peer', 'Net na ho to qareeb wala PathMate phone WiFi Direct se seedha peer ban kar packet aage pohchata hai.'],
+];
+
+// Anookhi cheezein — jo aam map apps mein nahi milti. Har card ke saath
+// choti tag line: feature kis cheez par chalta hai, saaf saaf.
+const UNIQUE = [
+  {
+    title: 'Awaz se location — speaker se mic tak',
+    text: 'Ek phone 18–19 kHz ultrasonic tone mein apni location bhejta hai — insaan ko sunai nahi deta, doosre phone ka mic pakad leta hai. Na internet, na SIM, na balance. Sirf hawa.',
+    tag: 'Bina net · Bina SIM · 18–19 kHz',
+    icon: <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M14.5 9.5a4 4 0 0 1 0 5M17.5 6.5a8 8 0 0 1 0 11M20.5 3.5a12 12 0 0 1 0 17" /></>,
+  },
+  {
+    title: 'Rakshak Mode — guardian timer',
+    text: 'Safar se pehle timer lagao: "30 minute mein check-in karunga." Waqt par check-in na ho to PathMate khud SOS bhej deta hai — dead-man switch, jab aap bol bhi na saken.',
+    tag: 'Dead-man switch · Auto SOS',
+    icon: <><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" /><path d="M12 8v4l2.5 2.5" /></>,
+  },
+  {
+    title: 'Girna ya cheenna — khud pehchanta hai',
+    text: 'Accelerometer se zor ka girna, mic se cheenna detect hota hai. Phir 10 second ka countdown — ghalti ho to cancel kar dein, jawab na mile to auto SOS family tak.',
+    tag: 'Accelerometer · 10s countdown · Auto SOS',
+    icon: <><path d="M4 4l5 5M20 4l-5 5" /><circle cx="12" cy="14" r="4" /><path d="M12 21v-3M5 20l2.5-2M19 20l-2.5-2" /></>,
+  },
+  {
+    title: 'Andhera andaza nahi, naapa hua hai',
+    text: 'Phone ka ambient light sensor asal roshni naapta hai. Jahan waqai andhera hai woh darkness map par nishan banta hai, aur route us gali se bachta hai — map par "safe" likha hona kafi nahi.',
+    tag: 'Light sensor · Asal reading',
+    icon: <><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#FFC400" stroke="none" /></>,
+  },
+  {
+    title: 'Gali ka Mood — Sannata Score live',
+    text: 'Mic sirf awaz ka level (decibel) naapta hai — recording kabhi nahi hoti. Light sensor aur logon ke pins ke saath mil kar Sannata Score banta hai: gali kitni sunsaan hai, live.',
+    tag: 'Mic level only · No recording',
+    icon: <><path d="M3 12h3l2.5-6 4 12 3-8 1.5 2H21" /></>,
+  },
+  {
+    title: 'Safe-haven route — madad qareeb rakho',
+    text: 'Raat bhar khuli jaghein — masjid, chai dhaba, petrol pump, hospital — route jaan boojh kar inke paas se guzarta hai, taake mushkil ghari mein panah hamesha qareeb ho.',
+    tag: 'Masjid · Dhaba · Petrol pump · Hospital',
+    icon: <><path d="M4 11l8-7 8 7" /><path d="M6 9.5V20h12V9.5" /><path d="M12 17.5s-2.6-1.7-2.6-3.4a1.6 1.6 0 0 1 2.6-1.2 1.6 1.6 0 0 1 2.6 1.2c0 1.7-2.6 3.4-2.6 3.4z" /></>,
+  },
+  {
+    title: 'Mehfooz Dukan check-in',
+    text: 'Khatra mehsoos ho to qareebi safe haven par ruk kar check-in karein — family ko foran pata chal jata hai ke aap kis mehfooz jagah par hain, aur kab wahan pohnche.',
+    tag: 'Safe haven · Ek tap check-in',
+    icon: <><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><path d="M9 10.2l2 2 4-4.2" /></>,
+  },
+  {
+    title: 'Bina map ke teer — offline compass',
+    text: 'Map load na ho, net band ho, phir bhi manzil ki simt milti hai: ek bara teer, seedha direction aur bacha hua faasla. Compass se chalte raho, manzil qareeb aati rahegi.',
+    tag: 'Offline · Compass navigation',
+    icon: <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>,
+  },
+  {
+    title: 'Family Circle Live Board',
+    text: 'Ek link, poori family ek map par. Har member ki live location, battery, ETA aur SOS status — bina app, bina login, sirf browser mein board kholo.',
+    tag: 'Ek link · Sab members · Ek map',
+    icon: <><circle cx="8" cy="9" r="3" /><circle cx="16.5" cy="9" r="3" /><path d="M2.5 20c1-3.2 3-4.8 5.5-4.8s4.5 1.6 5.5 4.8M13.8 15.4c2.4-.2 4.4 1.4 5.4 4.6" /></>,
+  },
 ];
 
 const STEPS = [
@@ -84,6 +145,7 @@ export default function HomePage() {
           <img src="/logo.png" alt="PathMate" />
         </Link>
         <nav className="pm-nav-links">
+          <a href="#unique">Anookha kya hai</a>
           <a href="#features">Features</a>
           <a href="#how">Kaise kaam karta hai</a>
           <a href="#live">Live link</a>
@@ -111,7 +173,7 @@ export default function HomePage() {
               </a>
             </div>
             <p className="pm-hero-note">
-              Browser mein foran kholein, ya APK install karein — Android v26.0.0, sirf ~1 MB.{' '}
+              Browser mein foran kholein, ya APK install karein — Android v28.0.0, sirf ~1 MB.{' '}
               <Link href="/signup">Account banayein</Link>
             </p>
           </div>
@@ -174,9 +236,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pm-section" id="features">
+      <section className="pm-section pm-unique" id="unique">
         <SectionHead
           no="01"
+          label="Anookha kya hai"
+          title="Sab ke paas map hai. Hamare paas hawa hai."
+          lead="Aam apps net mangte hain, phir rasta dete hain. PathMate hawa se baat karta hai — awaz se location, sensor se naapa andhera, aur sheher ki woh jaghein jo raat bhar jaagti hain. Ye nau cheezein aap ko kisi aam map mein nahi milengi."
+        />
+        <div className="pm-grid">
+          {UNIQUE.map((f, i) => (
+            <article className="pm-card pm-unique-card" key={f.title}>
+              <div className="pm-card-top">
+                <span className="pm-card-no">{String(i + 1).padStart(2, '0')}</span>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{f.icon}</svg>
+              </div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+              <span className="pm-unique-tag">{f.tag}</span>
+            </article>
+          ))}
+        </div>
+        <p className="pm-unique-note">
+          Sach ye hai: awaz wala packet kuch meters tak hi jata hai — ye qareeb walon ke liye hai,
+          poore sheher ke liye nahi. Door ke liye SMS, internet waves, Bluetooth radio packet aur
+          WiFi Direct pehle se hain. Mic sirf awaz ka level naapta hai, recording kabhi nahi hoti.
+          Har feature ki had hum chupate nahi.
+        </p>
+      </section>
+
+      <section className="pm-section" id="features">
+        <SectionHead
+          no="02"
           label="Features"
           title="Safar mehfooz, ghar walay be-fikar"
           lead="Ek hi app mein mehfooz rasta, voice guidance aur family tracking — net ho ya na ho."
@@ -198,7 +288,7 @@ export default function HomePage() {
       <section className="pm-section pm-how" id="how">
         <div className="pm-wrap">
           <SectionHead
-            no="02"
+            no="03"
             label="Kaise kaam karta hai"
             title="Teen steps mein mehfooz safar"
           />
@@ -216,7 +306,7 @@ export default function HomePage() {
 
       <section className="pm-section pm-live" id="live">
         <div className="pm-live-copy">
-          <p className="pm-kicker"><span>03</span>Public live link</p>
+          <p className="pm-kicker"><span>04</span>Public live link + Family Circle</p>
           <h2>Location dekhne walay ko app ki zaroorat nahi</h2>
           <p>
             Tracking on karte hi ek share link banta hai. Ghar walay woh link kisi bhi
@@ -226,10 +316,17 @@ export default function HomePage() {
           <div className="pm-link-demo">
             <span>pathmate.app/live/</span><strong>K7X2P9</strong>
           </div>
+          <p>
+            Aur poori family ke liye <strong>Family Circle Live Board</strong> — ek hi link
+            par sab members ki live location ek map par, har ek ki battery, ETA aur SOS status ke saath.
+          </p>
+          <div className="pm-link-demo">
+            <span>pathmate.app/circle/</span><strong>FAM248</strong>
+          </div>
           <Link href="/signup" className="pm-btn pm-btn-yellow">Apna live link banayein</Link>
         </div>
         <div className="pm-channels">
-          <h3>Location ke chaar raastay</h3>
+          <h3>Location ke chhe raastay</h3>
           {CHANNELS.map(([t, d], i) => (
             <div className="pm-channel" key={t}>
               <span>{String(i + 1).padStart(2, '0')}</span>
@@ -268,6 +365,7 @@ export default function HomePage() {
           </nav>
           <nav className="pm-footer-links" aria-label="Sections">
             <span>Sections</span>
+            <a href="#unique">Anookha kya hai</a>
             <a href="#features">Features</a>
             <a href="#how">Kaise kaam karta hai</a>
             <a href="#live">Live link</a>
