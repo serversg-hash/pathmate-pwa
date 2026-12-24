@@ -19,7 +19,10 @@ export async function POST(req) {
     const check = checkOtp(user, code, 'signup');
     if (!check.ok) {
       await user.save(); // attempts ginna persist karo
-      return err(check.error, check.status);
+      // Wrong/expired/nonexistent ka jawab ek jaisa rakho taake
+      // account ya pending-OTP ka pata na chale; lockout (429) waisa hi.
+      if (check.status === 429) return err(check.error, 429);
+      return err('Code ghalat hai ya expire ho gaya — dobara bhejein');
     }
     user.verified = true;
     clearOtp(user);

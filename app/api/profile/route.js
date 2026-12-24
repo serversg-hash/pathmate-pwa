@@ -1,7 +1,9 @@
 import { requireUser, publicUser, json, err } from '@/lib/auth';
-import { parseBody, badJson, cleanText, cleanPhone, serverError } from '@/lib/api';
+import { rateLimit, parseBody, badJson, cleanText, cleanPhone, serverError } from '@/lib/api';
 export const runtime = 'nodejs';
 export async function GET(req) {
+  const rl = rateLimit(req, 'profile-get', 240, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);
@@ -11,6 +13,8 @@ export async function GET(req) {
   }
 }
 export async function PATCH(req) {
+  const rl = rateLimit(req, 'profile-patch', 30, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);

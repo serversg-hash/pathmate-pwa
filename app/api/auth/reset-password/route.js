@@ -19,11 +19,12 @@ export async function POST(req) {
     if (newPassword.length > 128) return err('Password bohat lamba hai');
     await connectDb();
     const user = await User.findOne({ email });
-    if (!user) return err('Code ghalat hai ya expire ho gaya');
+    if (!user) return err('Code ghalat hai ya expire ho gaya — dobara bhejein');
     const check = checkOtp(user, code, 'reset');
     if (!check.ok) {
       await user.save();
-      return err(check.error, check.status);
+      if (check.status === 429) return err(check.error, 429);
+      return err('Code ghalat hai ya expire ho gaya — dobara bhejein');
     }
     user.passwordHash = await bcrypt.hash(newPassword, 10);
     clearOtp(user);

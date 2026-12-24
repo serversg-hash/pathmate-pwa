@@ -1,10 +1,12 @@
 import { connectDb } from '@/lib/db';
 import { Journey } from '@/lib/models';
 import { requireUser, json, err } from '@/lib/auth';
-import { parseBody, badJson, isLat, isLng, serverError } from '@/lib/api';
+import { rateLimit, parseBody, badJson, isLat, isLng, serverError } from '@/lib/api';
 export const runtime = 'nodejs';
 // Manzil pohnch gaya — family ko reached status public link par bhi dikhega
 export async function POST(req) {
+  const rl = rateLimit(req, 'journey-reached', 60, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);

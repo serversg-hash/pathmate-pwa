@@ -18,11 +18,11 @@ export async function POST(req) {
     // Verified account ko signup OTP dobara nahi bhejte (sirf reset flow mein).
     const purpose = user && user.otpPurpose === 'reset' ? 'reset' : 'signup';
     if (user && (purpose === 'reset' || !user.verified)) {
-      const waitMs = otpCooldownLeftMs(user);
-      if (waitMs > 0) {
-        return err('Thoda intezar karein — code abhi bheja gaya tha', 429, {
-          'Retry-After': String(Math.ceil(waitMs / 1000)),
-        });
+      // Cooldown par bhi generic jawab: 429 sirf mojooda account par
+      // aata tha, jis se account ka pata chal jata (enumeration leak).
+      // Code pehle hi bheja ja chuka hai, user wohi istemal kare.
+      if (otpCooldownLeftMs(user) > 0) {
+        return json({ ok: true, message: 'Agar account mojood hai to OTP dobara bhej diya gaya hai' });
       }
       const code = applyOtp(user, purpose);
       await user.save();
@@ -32,7 +32,7 @@ export async function POST(req) {
         user.otpLastSentAt = null;
         await user.save().catch(() => {});
         console.error('[pathmate-resend] OTP email fail:', e && e.message);
-        return err('OTP email nahi bheja ja saka — thodi der baad dobara try karein', 503);
+        // Generic jawab hi rakho (enumeration leak band, forgot jaisa).
       }
     }
     return json({ ok: true, message: 'Agar account mojood hai to OTP dobara bhej diya gaya hai' });

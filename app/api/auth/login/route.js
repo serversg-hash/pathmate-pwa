@@ -22,6 +22,9 @@ export async function POST(req) {
     const password = String(body.password || '');
     if (!email || !password) return err('Email aur password lazmi hain');
     if (!isEmail(email)) return err('Sahi email likhein');
+    // Signup/reset par max 128 hai, is se lamba password kabhi sahi
+    // nahi ho sakta — bcrypt ko bohat lambi input dene se bacho.
+    if (password.length > 128) return err('Email ya password ghalat hai', 401);
     await connectDb();
     const user = await User.findOne({ email });
     const hash = user ? user.passwordHash : await dummyHash();

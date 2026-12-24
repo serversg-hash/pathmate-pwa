@@ -24,7 +24,8 @@ export async function POST(req) {
         user.otpLastSentAt = null;
         await user.save().catch(() => {});
         console.error('[pathmate-forgot] OTP email fail:', e && e.message);
-        return err('Reset code email nahi bheja ja saka — thodi der baad dobara try karein', 503);
+        // Jawab phir bhi generic: 503 sirf registered email par aata
+        // tha, jis se account ka pata chal jata (enumeration leak).
       }
     }
     return json({ ok: true, message: 'Agar is email se account hai to reset code bhej diya gaya hai' });

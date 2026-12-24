@@ -77,6 +77,8 @@ export async function POST(req) {
 
 // Apna circle band karo (sirf owner)
 export async function DELETE(req) {
+  const rl = rateLimit(req, 'board-delete', 30, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);

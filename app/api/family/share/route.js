@@ -58,6 +58,8 @@ export async function POST(req) {
 }
 // Apni share session band karo
 export async function DELETE(req) {
+  const rl = rateLimit(req, 'family-share-delete', 30, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);

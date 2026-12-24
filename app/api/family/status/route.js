@@ -1,11 +1,13 @@
 import { connectDb } from '@/lib/db';
 import { ShareSession, Journey } from '@/lib/models';
 import { requireUser, json, err } from '@/lib/auth';
-import { serverError } from '@/lib/api';
+import { rateLimit, serverError } from '@/lib/api';
 import { cleanupInBackground } from '@/lib/cleanup';
 export const runtime = 'nodejs';
 // Apni family tracking ka status (share sessions + active journey)
 export async function GET(req) {
+  const rl = rateLimit(req, 'family-status', 240, 60 * 1000);
+  if (rl) return rl;
   try {
     const user = await requireUser(req);
     if (!user) return err('Login lazmi hai', 401);
