@@ -105,16 +105,33 @@
   var shareCode = localStorage.getItem('pm_share_code') || '';
   var shareTimer = null;
 
+  // Ek hi code har jagah: screen par dikhne wala family code hi public
+  // link ka code hai. shareCode set ho to waveCode/display usi par sync.
+  function syncFamilyCode(code) {
+    if (!code) return;
+    shareCode = code;
+    try {
+      localStorage.setItem('pm_share_code', code);
+      localStorage.setItem('pm_wave_code', code);
+    } catch (e) {}
+    try { waveCode = code; } catch (e) {}
+    var el = document.getElementById('wave-code');
+    if (el) el.textContent = code;
+  }
   function publicLinkBox() {
-    var host = document.getElementById('wave-code');
-    if (!host) return null;
-    var card = host.closest('.card') || host.parentElement;
+    var card = document.getElementById('waves-card');
+    if (!card) return null;
     var box = document.getElementById('pm-public-box');
-    if (!box && card) {
+    if (!box) {
       box = document.createElement('div');
       box.id = 'pm-public-box';
       box.className = 'pm-public-link-box';
-      card.appendChild(box);
+      // Code wali row ke foran baad, Join row se pehle — full-width section.
+      // (Pehle ye .waves-code flex row ke andar ghus jata tha, is liye
+      // right side par overlap/float karta tha.)
+      var join = card.querySelector('.waves-join');
+      if (join) card.insertBefore(box, join);
+      else card.appendChild(box);
     }
     return box;
   }
@@ -126,9 +143,10 @@
         '<div class="u">Tracking ON karein — ek public link banega. Ghar walay bina app, bina login website par aapki live location dekh sakenge.</div>';
       return;
     }
+    syncFamilyCode(shareCode);
     var url = location.origin + '/live/' + shareCode;
     box.innerHTML = '<div class="t">Public Live Link — bina login chalega</div>' +
-      '<div class="u">' + url + '</div>' +
+      '<div class="u" title="' + url + '">' + url + '</div>' +
       '<div class="row"><button onclick="__pmCopyLiveLink()">Link Copy</button>' +
       '<button class="alt" onclick="__pmShareLiveLink()">Share</button></div>';
   }
@@ -169,14 +187,18 @@
       renderPublicBox();
       toast('Public live link tayyar hai — ghar walon ko bhejein, login ki zaroorat nahi');
     };
-    if (shareCode) { begin(); return; }
-    api('/api/family/share', { method: 'POST', body: JSON.stringify({ hours: 24 }) })
+    // Screen wala family code hi backend ko bhejo taake public link ka
+    // code wohi ho jo user ko dikh raha hai (mismatch khatam).
+    var wanted = shareCode || (typeof waveCode !== 'undefined' ? waveCode : '');
+    api('/api/family/share', { method: 'POST', body: JSON.stringify({ hours: 24, code: wanted }) })
       .then(function (d) {
-        shareCode = d.code;
-        localStorage.setItem('pm_share_code', shareCode);
+        syncFamilyCode(d.code);
         begin();
       })
-      .catch(function (e) { toast(e.message); });
+      .catch(function (e) {
+        if (shareCode) { begin(); return; }
+        toast(e.message);
+      });
   };
   window.__pmStopWebTracking = function () {
     clearInterval(shareTimer);
@@ -194,6 +216,9 @@
   // ---------- Boot ----------
   window.__pmBoot = function (initialScreen) {
     renderPublicBox();
+    // wavesInit (600ms) purana waveCode display kar sakta hai — us ke baad
+    // dobara sync taake screen code = public link code rahe.
+    setTimeout(renderPublicBox, 900);
     if (token()) {
       api('/api/auth/me')
         .then(function (d) {

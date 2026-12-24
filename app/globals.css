@@ -36,17 +36,48 @@ body.pm-scroll, body:has(.pm-home), body:has(.pm-live-page) {
   font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 .pm-loading img { width: min(280px, 70vw); }
-.pm-public-link-box {
-  margin-top: 12px; background: #0F2242; border: 1px solid #1E3A66; border-radius: 14px; padding: 14px;
+/* ===== Family / Live Waves card: saaf vertical layout, koi overlap nahi ===== */
+#sheet-track, #sheet-track * { box-sizing: border-box; }
+#sheet-track { overflow-x: hidden; }
+#sheet-track .waves-card, #sheet-track .radio-card, #sheet-track .sms-card,
+#sheet-track .battery-card, #sheet-track .banner-yellow { max-width: 100%; min-width: 0; }
+#sheet-track .two-chips { flex-wrap: wrap; }
+#sheet-track .info-chip { flex: 1 1 140px; min-width: 0; overflow-wrap: break-word; }
+#sheet-track .battery-card { flex-wrap: wrap; }
+.waves-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.waves-head .t { flex: 1 1 auto; min-width: 0; line-height: 1.3; overflow-wrap: break-word; }
+.waves-head .chip { flex: 0 0 auto; white-space: nowrap; }
+.waves-code { display: flex; align-items: stretch; gap: 10px; margin: 12px 0 4px; min-width: 0; }
+.waves-code .code {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(20px, 6vw, 26px); letter-spacing: 4px; white-space: nowrap; overflow: hidden;
 }
-.pm-public-link-box .t { color: #FFC400; font-weight: 700; margin-bottom: 6px; }
-.pm-public-link-box .u { color: #fff; word-break: break-all; font-size: 14px; }
+.waves-code button { flex: 0 0 auto; white-space: nowrap; }
+.waves-join { display: flex; gap: 10px; margin-top: 12px; min-width: 0; }
+.waves-join input { flex: 1 1 auto; min-width: 0; }
+.waves-join button { flex: 0 0 auto; white-space: nowrap; }
+.pm-public-link-box {
+  display: block; width: 100%; max-width: 100%; min-width: 0; clear: both;
+  margin-top: 12px; background: #0B1E3A; border: 1px solid #1E3A66; border-radius: 14px; padding: 14px;
+}
+.pm-public-link-box .t { color: #FFC400; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+.pm-public-link-box .u {
+  color: #C7D6EC; font-size: 13.5px; line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
 .pm-public-link-box .row { display: flex; gap: 10px; margin-top: 12px; }
 .pm-public-link-box button {
-  flex: 1; border: 0; border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer;
-  background: #FFC400; color: #0A1628;
+  flex: 1 1 0; min-width: 0; border: 0; border-radius: 10px; padding: 12px 8px;
+  font-weight: 800; cursor: pointer; white-space: nowrap;
+  background: #FFC400; color: #0A1628; font-family: inherit; min-height: 48px;
 }
 .pm-public-link-box button.alt { background: transparent; color: #FFC400; border: 1px solid #FFC400; }
+@media (max-width: 380px) {
+  .waves-code { flex-wrap: wrap; }
+  .waves-code .code { flex: 1 1 100%; padding: 12px 4px; }
+  .waves-code button { flex: 1 1 0; }
+  .waves-head .chip { font-size: 11.5px; padding: 6px 9px; }
+}
 
 /* ===== Homepage + har screen size responsive (desktop/tablet/mobile) ===== */
 body.pm-scroll{overflow:auto;height:auto}

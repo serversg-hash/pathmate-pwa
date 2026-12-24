@@ -12,9 +12,28 @@ export async function POST(req){
   const body=await req.json().catch(()=>({}));
   const hours=Math.min(Math.max(Number(body.hours||24),1),24*7);
   await connectDb();
-  let code=genCode();
-  while(await ShareSession.findOne({code})) code=genCode();
-  const session=await ShareSession.create({code,owner:user._id,ownerName:user.name,expiresAt:new Date(Date.now()+hours*3600*1000)});
+  // Client apna family code bhej sakta hai — screen par dikhne wala code
+  // hi public link ka code bane (ek source of truth, mismatch na ho).
+  const wanted=String(body.code||'').toUpperCase();
+  const expiresAt=new Date(Date.now()+hours*3600*1000);
+  let session=null;
+  if(/^[A-Z0-9]{6}$/.test(wanted)){
+    const existing=await ShareSession.findOne({code:wanted});
+    if(existing && String(existing.owner)===String(user._id)){
+      existing.active=true; existing.expiresAt=expiresAt; existing.ownerName=user.name;
+      await existing.save(); session=existing;
+    }else if(!existing){
+      session=await ShareSession.create({code:wanted,owner:user._id,ownerName:user.name,expiresAt});
+    }
+    // Code kisi aur ka hai to neeche naya code banta hai; client screen
+    // par wohi naya code sync kar deta hai.
+  }
+  if(!session){
+    let code=genCode();
+    while(await ShareSession.findOne({code})) code=genCode();
+    session=await ShareSession.create({code,owner:user._id,ownerName:user.name,expiresAt});
+  }
+  const code=session.code;
   const origin=process.env.NEXT_PUBLIC_SITE_URL||new URL(req.url).origin;
   return json({ok:true,code,publicUrl:origin+'/live/'+code,expiresAt:session.expiresAt},201);
 }
