@@ -4,6 +4,7 @@ function pmTheme(){return document.documentElement.dataset.theme==='light'?'ligh
 function pmApplyTheme(t){
   document.documentElement.dataset.theme=t;
   try{localStorage.setItem('pm_theme',t)}catch(e){}
+  document.querySelectorAll('img[src="/logo.png"],img[src="/logo-light.png"]').forEach(function(i){i.src=(t==='light'?'/logo-light.png':'/logo.png')});
   document.querySelectorAll('.pm-theme-btn').forEach(function(b){b.textContent=(t==='light'?'\u263E Dark':'\u2600 Light')});
   if(typeof applyMapPaint==='function')applyMapPaint();
 }

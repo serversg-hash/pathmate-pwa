@@ -642,3 +642,6 @@ html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme
 html[data-theme="light"] input:-webkit-autofill,html[data-theme="light"] textarea:-webkit-autofill,html[data-theme="light"] select:-webkit-autofill{
   -webkit-box-shadow:0 0 0 1000px #FFFFFF inset!important;box-shadow:0 0 0 1000px #FFFFFF inset!important;
   -webkit-text-fill-color:#0A1628!important}
+
+/* v37: light theme logo — Path navy, Mate yellow (dark logo ka Path safed tha, cream par ghayab) */
+html[data-theme="light"] img[src="/logo.png"]{content:url(/logo-light.png)}
