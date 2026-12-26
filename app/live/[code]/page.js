@@ -62,7 +62,7 @@ export default function LivePage({ params }) {
 
   const loc = data && data.location;
   const journey = data && data.journey;
-  const isSos = journey && journey.status === 'sos';
+  const isSos = (journey && journey.status === 'sos') || !!(loc && loc.sos); // relay SOS bhi
   const isReached = journey && journey.status === 'reached';
   const stale = loc && loc.updatedAt && Date.now() - new Date(loc.updatedAt).getTime() > 120000;
 
@@ -217,6 +217,7 @@ export default function LivePage({ params }) {
           ['ETA', loc && loc.etaMinutes != null ? loc.etaMinutes + ' minute' : journey && journey.etaMinutes != null ? journey.etaMinutes + ' minute' : '—'],
           ['Mode', loc ? ({ walk: 'Paidal', bike: 'Bike', car: 'Gaari' }[loc.mode] || loc.mode || '—') : '—'],
           ['Manzil', (loc && loc.destination) || (journey && journey.destination) || '—'],
+          ['Source', (loc && ({ 'web-sound': 'Web relay — awaz sun kar bheja gaya', qr: 'Web relay — QR scan karke bheja gaya' }[loc.source])) || (data && data.sourceLabel) || (loc ? (loc.source === 'relay' ? 'Relay phone se aaya' : 'Seedha phone se aaya') : '—')],
         ].map(([k, v]) => (
           <div key={k} style={{ background: '#0F2242', border: '1px solid #1E3A66', borderRadius: 14, padding: 14 }}>
             <div style={{ color: '#9FB3CC', fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{k}</div>

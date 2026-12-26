@@ -12,6 +12,7 @@ const SCRIPTS = [
   '/legacy/web-bridge.js',
   '/legacy/ui.js',
   '/legacy/web-overrides.js',
+  '/legacy/offline-map.js',
 ];
 
 function loadScript(src) {

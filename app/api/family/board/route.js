@@ -4,6 +4,7 @@ import { requireUser, json, err } from '@/lib/auth';
 import { genCircleCode, addMember, getBoard } from '@/lib/familyBoard';
 import { rateLimit, parseBody, badJson, isCode, normCode, clampNum, cleanText, serverError } from '@/lib/api';
 import { cleanupInBackground } from '@/lib/cleanup';
+import { canonicalCodeHash } from '@/lib/relay';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -45,16 +46,17 @@ export async function POST(req) {
         existing.active = true;
         existing.expiresAt = expiresAt;
         existing.name = name;
+        existing.relayCodeHash = canonicalCodeHash(existing.code);
         await existing.save();
         circle = existing;
       } else if (!existing) {
-        circle = await FamilyCircle.create({ code: wanted, name, owner: user._id, expiresAt });
+        circle = await FamilyCircle.create({ code: wanted, name, owner: user._id, expiresAt, relayCodeHash: canonicalCodeHash(wanted) });
       }
     }
     if (!circle) {
       let code = genCircleCode();
       while (await FamilyCircle.findOne({ code })) code = genCircleCode();
-      circle = await FamilyCircle.create({ code, name, owner: user._id, expiresAt });
+      circle = await FamilyCircle.create({ code, name, owner: user._id, expiresAt, relayCodeHash: canonicalCodeHash(code) });
     }
     const shareCode = await addMember(circle, user, body.shareCode);
     const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;

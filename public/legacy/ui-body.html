@@ -123,6 +123,7 @@
 
   <div class="map-wrap">
     <div id="map"></div>
+    <div id="pm-offline-badge" role="status" style="display:none"></div>
     <div class="map-chips" id="map-chips">
       <span class="chip" id="mode-chip">&#9790; Night Mode</span>
       <span class="chip" id="safe-chip"><span class="live-dot"></span> Safe
@@ -434,6 +435,19 @@
       <div class="profile-row"><span class="k">Theme</span><button type="button" class="profile-voice-btn pm-theme-btn" onclick="pmToggleTheme()">&#9728; Light</button></div>
       <div class="profile-row"><span class="k">App version</span><span class="v" id="profile-version">32.0.0</span></div>
     </div>
+    <div class="pm-offline-card" id="pm-offline-card">
+      <div class="t">Offline map — Karachi</div>
+      <p class="s" id="pm-offline-plan">Tile count gin rahe hain…</p>
+      <p class="s" id="pm-offline-status">Cache check ho raha hai…</p>
+      <div id="pm-offline-progress-wrap" style="display:none">
+        <div class="pm-offline-progress"><div id="pm-offline-progress-bar"></div></div>
+        <div class="s" id="pm-offline-progress-label"></div>
+      </div>
+      <button type="button" class="btn btn-yellow pm-offline-btn" id="pm-offline-download" onclick="pmOfflineDownload()">Offline map download karein (Karachi)</button>
+      <button type="button" class="btn btn-ghost pm-offline-btn" id="pm-offline-cancel" onclick="pmOfflineCancel()" style="display:none">Download rokein</button>
+      <button type="button" class="btn btn-danger pm-offline-btn" id="pm-offline-clear" onclick="pmOfflineClear()">Offline cache saaf karein</button>
+      <p class="s">Sirf roadmap tiles download hoti hain. Satellite/hybrid jo dekhein woh khud cache ho jata hai. GPS bina net ke bhi location deta hai (sirf receive karta hai), magar family tak location bhejne ke liye net ya — Android app mein — SMS chahiye.</p>
+    </div>
     <div class="profile-edit">
       <div class="section-head"><span class="t">Profile badlein</span></div>
       <label>Naam</label>
@@ -460,6 +474,7 @@
       <span class="chip yellow">20 features</span>
     </div>
     <p class="muted small">Har card par likha hai feature <b style="color:#FFC400">kahan milega</b>. "Abhi try karein" dabayein — app seedha usi screen par le jayegi aur woh hissa chamak kar dikhega.</p>
+    <p class="muted small"><b style="color:#FFC400">Imaandaar note:</b> GPS sirf location <b>receive</b> karta hai, khud kuch nahi bhejta — is liye bina net ke aap ko apni location milti rahegi, magar family tak woh tabhi jayegi jab koi raasta khula ho: net, ya Android app mein SMS. Website khud SMS nahi bhej sakti. Qareebi raaston ki asal range: Sound Beacon <b>1–3 m</b>, Bluetooth radio packet (BLE) <b>10–30 m</b> — ye poore sheher ke liye nahi, qareeb walon ke liye hain. Offline map ke liye Profile mein "Offline map download karein (Karachi)" hai.</p>
     <div class="feat-grid" id="feat-grid"></div>
     <p class="muted small" style="margin-top:14px">Website par bhi tamam features cards mein hain: pathmate-pwa.vercel.app — wahan se APK bhi download hota hai.</p>
   </div>

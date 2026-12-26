@@ -2,6 +2,8 @@ import { connectDb } from '@/lib/db';
 import { ShareSession } from '@/lib/models';
 import { requireUser, json, err } from '@/lib/auth';
 import { rateLimit, parseBody, badJson, isCode, normCode, isLat, isLng, clampNum, cleanText, serverError } from '@/lib/api';
+import { latestRelayView } from '@/lib/familyBoard';
+import { sourceLabel } from '@/lib/relay';
 export const runtime = 'nodejs';
 // Location update — app/PWA se, login lazmi (owner hi update kar sakta hai)
 export async function POST(req) {
@@ -27,6 +29,9 @@ export async function POST(req) {
       mode: cleanText(body.mode, 30) || 'walk',
       destination: cleanText(body.destination, 200),
       updatedAt: new Date(),
+      source: 'direct',
+      sos: false,
+      hop: null,
     };
     await session.save();
     return json({ ok: true, updatedAt: session.lastLocation.updatedAt });
@@ -46,7 +51,18 @@ export async function GET(req) {
     const s = await ShareSession.findOne({ code }).lean();
     if (!s || !s.active) return err('Ye live link band hai ya code ghalat hai', 404);
     if (new Date(s.expiresAt) < new Date()) return err('Ye live link expire ho gaya hai', 410);
-    return json({ ok: true, code: s.code, name: s.ownerName, expiresAt: s.expiresAt, location: s.lastLocation || null });
+    const loc = s.lastLocation || null;
+    return json({
+      ok: true,
+      code: s.code,
+      name: s.ownerName,
+      expiresAt: s.expiresAt,
+      location: loc,
+      source: loc && typeof loc.lat === 'number' ? loc.source || 'direct' : null,
+      sourceLabel:
+        loc && typeof loc.lat === 'number' ? sourceLabel(loc.source || 'direct', loc.hop) : null,
+      relay: await latestRelayView(code, null),
+    });
   } catch (e) {
     return serverError(e);
   }

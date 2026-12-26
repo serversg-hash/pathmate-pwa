@@ -4,6 +4,7 @@ import { ShareSession } from '@/lib/models';
 import { requireUser, json, err } from '@/lib/auth';
 import { rateLimit, parseBody, badJson, isCode, normCode, clampNum, serverError } from '@/lib/api';
 import { cleanupInBackground } from '@/lib/cleanup';
+import { canonicalCodeHash } from '@/lib/relay';
 export const runtime = 'nodejs';
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function genCode() {
@@ -34,10 +35,11 @@ export async function POST(req) {
         existing.active = true;
         existing.expiresAt = expiresAt;
         existing.ownerName = user.name;
+        existing.relayCodeHash = canonicalCodeHash(existing.code);
         await existing.save();
         session = existing;
       } else if (!existing) {
-        session = await ShareSession.create({ code: wanted, owner: user._id, ownerName: user.name, expiresAt });
+        session = await ShareSession.create({ code: wanted, owner: user._id, ownerName: user.name, expiresAt, relayCodeHash: canonicalCodeHash(wanted) });
       }
       // Code kisi aur ka hai to neeche naya code banta hai; client screen
       // par wohi naya code sync kar deta hai.
@@ -45,7 +47,7 @@ export async function POST(req) {
     if (!session) {
       let code = genCode();
       while (await ShareSession.findOne({ code })) code = genCode();
-      session = await ShareSession.create({ code, owner: user._id, ownerName: user.name, expiresAt });
+      session = await ShareSession.create({ code, owner: user._id, ownerName: user.name, expiresAt, relayCodeHash: canonicalCodeHash(code) });
     }
     const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
     return json(

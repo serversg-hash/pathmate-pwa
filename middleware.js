@@ -26,6 +26,7 @@ const ROUTES = [
   [/^\/api\/journey\/update$/, ['POST']],
   [/^\/api\/live\/[^/]+$/, ['GET']],
   [/^\/api\/profile$/, ['GET', 'PATCH']],
+  [/^\/api\/relay-web$/, ['POST']],
   [/^\/api\/reports$/, ['GET', 'POST']],
 ];
 

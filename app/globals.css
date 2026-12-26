@@ -645,3 +645,44 @@ html[data-theme="light"] input:-webkit-autofill,html[data-theme="light"] textare
 
 /* v37: light theme logo — Path navy, Mate yellow (dark logo ka Path safed tha, cream par ghayab) */
 html[data-theme="light"] img[src="/logo.png"]{content:url(/logo-light.png)}
+
+/* ===== Web Relay (/relay) — bina app, awaz/QR se location family tak ===== */
+html:has(.pm-relay-page){overflow-y:auto;overflow-x:hidden;height:auto}
+body:has(.pm-relay-page){overflow-y:auto;overflow-x:hidden;height:auto;min-height:100dvh}
+.pm-relay-page{min-height:100dvh;background:#0A1628;color:#fff;
+  font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.pm-relay-wrap{max-width:680px;margin:0 auto;padding:8px clamp(18px,4vw,32px) 40px;
+  display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.pm-relay-card{background:#0F2242;border:1px solid #1E3A66;border-radius:16px;
+  padding:clamp(18px,4vw,26px);box-sizing:border-box}
+.pm-relay-card.sos{border-color:#FF5252;box-shadow:0 0 0 1px #FF5252 inset}
+.pm-relay-card.warn{border-color:#FFC400;background:#33240A;color:#FFE9B0}
+.pm-relay-card.ok{border-color:#2ECC71;background:#0C2B1A;color:#CFF5DF}
+.pm-relay-card h2{margin:0 0 10px;font-size:21px;line-height:1.3}
+.pm-relay-card p{color:#C7D6EC;line-height:1.7;margin:0 0 16px;font-size:15.5px}
+.pm-relay-card.warn p,.pm-relay-card.ok p{color:inherit}
+.pm-relay-big{display:block;width:100%;background:#FFC400;color:#0A1628;border:1px solid #FFC400;
+  border-radius:14px;padding:18px 20px;font-weight:800;font-size:19px;cursor:pointer;
+  font-family:inherit;min-height:64px;line-height:1.3}
+.pm-relay-big:hover{background:#FFD84D}
+.pm-relay-big.alt{background:transparent;color:#FFC400;font-size:16px;min-height:54px;padding:14px 20px}
+.pm-relay-big.alt:hover{background:rgba(255,196,0,.1)}
+.pm-relay-label{display:block;color:#9FB3CC;font-size:13px;font-weight:700;margin:0 0 14px}
+.pm-relay-input{display:block;width:100%;box-sizing:border-box;margin-top:8px;
+  background:#0B1E3A;color:#fff;border:1px solid #2A4A7F;border-radius:12px;
+  padding:14px 16px;font-size:17px;font-family:inherit}
+.pm-relay-level{height:14px;border-radius:999px;background:#0B1E3A;border:1px solid #1E3A66;
+  overflow:hidden;margin:0 0 12px}
+.pm-relay-level>div{height:100%;background:#FFC400;border-radius:999px;transition:width .15s ease}
+.pm-relay-note{color:#9FB3CC;font-size:14px;line-height:1.65;margin:14px 0 0}
+.pm-relay-note a,.pm-relay-foot a{color:#FFC400;font-weight:700}
+.pm-relay-foot{color:#6E84A6;font-size:13.5px;line-height:1.7;margin:4px 0 0}
+html[data-theme="light"] .pm-relay-page{background:#FFF9EC;color:#0A1628}
+html[data-theme="light"] .pm-relay-card{background:#FFFFFF;border-color:#D8E1EE}
+html[data-theme="light"] .pm-relay-card p{color:#3D5170}
+html[data-theme="light"] .pm-relay-card.warn{background:#FFF3D6;color:#6B4E00}
+html[data-theme="light"] .pm-relay-card.ok{background:#E4F6EC;color:#14532D}
+html[data-theme="light"] .pm-relay-input{background:#FFFFFF;color:#0A1628;border-color:#CBD8EA}
+html[data-theme="light"] .pm-relay-note{color:#43597A}
+html[data-theme="light"] .pm-relay-note a,html[data-theme="light"] .pm-relay-foot a{color:#8A6400}
+html[data-theme="light"] .pm-relay-big.alt{color:#8A6400;border-color:#B8860B}

@@ -392,7 +392,8 @@ function centerOnMe(){
 function focusSearch(){navTo('home');setTimeout(function(){$('search').focus()},250)}
 function updateNet(){
   var on=Android.isOnline();
-  $('net-chip').innerHTML=on?'&#9729; Online <span class="live-dot"></span>':'&#9729; Offline ready <span class="live-dot"></span>';
+  $('net-chip').innerHTML=on?'&#9729; Online <span class="live-dot"></span>':'&#9729; Offline — cached map <span class="live-dot"></span>';
+  if(typeof window.pmOfflineNetChanged==='function')window.pmOfflineNetChanged();
   $('sms-mode-chip').style.display=(!on||trackingOn)?'block':'block';
   $('sms-mode-chip').innerHTML=on
     ? 'SMS mode ready: data off ho<br>tab bhi tracking chalegi &#9889;'
@@ -1883,8 +1884,8 @@ var FEATURES=[
  ['link','Public Live Link + Family Circle','Bina app, bina login browser mein live location. Circle board par sab ghar walay ek map par.','Trips tab — Public Live Link card','track','public-link-card'],
  ['waves','Live Waves — Internet Channel','Net ho to har 30 second mein live location family code se.','Trips tab — Live Waves card','track','waves-card'],
  ['sms','SMS Backup','Net band ho to har 5 minute mein SMS se location. WhatsApp fallback bhi hai.','Trips tab — SMS card','track','sms-card'],
- ['ble','Bluetooth Radio Packet','Net/SMS band ho to sirf Bluetooth ON — packet hawa mein, mesh relay 3 hops tak.','Trips tab — Radio Packet card','track','radio-card'],
- ['sound','Sound Beacon — Awaz se Location','18–19 kHz awaz mein location speaker se doosre phone ke mic tak. Bina net, bina SIM.','Trips tab — Sound Beacon card','track','sound-card'],
+ ['ble','Bluetooth Radio Packet (10–30 m)','Net/SMS band ho to sirf Bluetooth ON — packet hawa mein, seedha 10–30 m tak, mesh relay 3 hops tak.','Trips tab — Radio Packet card','track','radio-card'],
+ ['sound','Sound Beacon — Awaz se Location (1–3 m)','18–19 kHz awaz mein location speaker se doosre phone ke mic tak, sirf 1–3 m. Bina net, bina SIM.','Trips tab — Sound Beacon card','track','sound-card'],
  ['wifi','WiFi Direct Peer','Bina router, do phone seedha WiFi se jud kar location share karte hain.','Trips tab — WiFi Direct card','track','wifi-card'],
  ['qr','QR Location','Screen par QR dikhao, doosra phone scan kare — offline location pin lag jayega.','Trips tab — QR Location card','track','qr-card'],
  ['rakshak','Rakshak Mode — Guardian Timer','Waqt par jawab na mile to khud SOS sab channels se. App band ho tab bhi alarm bajta hai.','Trips tab — Rakshak Mode card','track','rakshak-card'],

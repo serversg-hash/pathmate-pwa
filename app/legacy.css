@@ -683,3 +683,13 @@ html,body{background:#0A1628}
 .feat-card button:hover{filter:brightness(1.05)}
 .feat-card button:active{transform:scale(.98)}
 .feat-flash{outline:3px solid #FFC400!important;outline-offset:3px;transition:outline .3s}
+
+/* ===== Offline map (Karachi tile download + indicator) ===== */
+#pm-offline-badge{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:60;max-width:calc(100% - 24px);background:rgba(10,24,46,.94);border:1.5px solid var(--yellow);color:#FFE9A8;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800;text-align:center;box-shadow:0 8px 24px rgba(3,10,24,.45)}
+.pm-offline-card{background:rgba(15,34,66,.72);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin:14px 0 8px}
+.pm-offline-card .t{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px}
+.pm-offline-card .s{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 10px}
+.pm-offline-card .pm-offline-btn{margin:10px 0 0;padding:15px;font-size:16px}
+.pm-offline-card .pm-offline-btn:disabled{opacity:.55;cursor:wait}
+.pm-offline-progress{height:12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid var(--line);overflow:hidden;margin:6px 0 8px}
+#pm-offline-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--yellow2));border-radius:999px;transition:width .25s ease}

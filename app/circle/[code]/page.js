@@ -15,7 +15,7 @@ function agoText(sec) {
 }
 
 function statusOf(m) {
-  if (m.journey && m.journey.status === 'sos') return { label: 'SOS', cls: 'sos' };
+  if ((m.journey && m.journey.status === 'sos') || (m.location && m.location.sos)) return { label: 'SOS', cls: 'sos' };
   if (m.journey && m.journey.status === 'reached') return { label: 'POHNCH GAYA', cls: 'reached' };
   if (!m.location) return { label: 'INTEZAAR', cls: 'wait' };
   if (m.staleSeconds != null && m.staleSeconds > 120) return { label: 'PURANI', cls: 'wait' };
@@ -148,7 +148,8 @@ export default function CirclePage({ params }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  const anySos = members.some((m) => m.journey && m.journey.status === 'sos');
+  const isMemberSos = (m) => (m.journey && m.journey.status === 'sos') || !!(m.location && m.location.sos);
+  const anySos = members.some(isMemberSos); // relay SOS bhi
   const liveCount = placed.length;
   const terminal = phase === 'expired' || phase === 'closed';
   const badge = terminal
@@ -188,7 +189,7 @@ export default function CirclePage({ params }) {
 
       {anySos && !terminal && (
         <div className="pm-live-banner sos" role="alert">
-          SOS — {members.filter((m) => m.journey && m.journey.status === 'sos').map((m) => m.name).join(', ')} ko madad chahiye! Map par laal nishan wali jagah par foran rabta karein.
+          SOS — {members.filter(isMemberSos).map((m) => m.name).join(', ')} ko madad chahiye! Map par laal nishan wali jagah par foran rabta karein.
         </div>
       )}
       {error && phase === 'live' && (
@@ -260,7 +261,7 @@ export default function CirclePage({ params }) {
                 </span>
                 <div style={{ minWidth: 0 }}>
                   <div className="name">{m.name}</div>
-                  <div className="sub">{loc ? 'Aakhri update ' + agoText(m.staleSeconds) : 'Location abhi nahi aayi'}</div>
+                  <div className="sub">{loc ? 'Aakhri update ' + agoText(m.staleSeconds) + (m.sourceLabel ? ' · ' + m.sourceLabel : '') : 'Location abhi nahi aayi'}</div>
                 </div>
                 <span className={'pm-circle-status ' + st.cls}>{st.label}</span>
               </div>

@@ -55,10 +55,11 @@ const ALL_FEATURES = [
   ['Family Circle Live Board', 'Ek link par sab ghar walay ek hi map par — location, battery, ETA, SOS.', 'Website', 'Website: /circle/CODE', <><circle cx="8" cy="9" r="3" /><circle cx="16.5" cy="9" r="3" /><path d="M2.5 20c1-3.2 3-4.8 5.5-4.8s4.5 1.6 5.5 4.8" /></>],
   ['Live Waves — Internet Channel', 'Net ho to har 30 second mein live location family code se.', 'Dono', 'App: Trips > Live Waves', <path d="M2 12c2.5-3 5-3 7.5 0S14.5 15 17 12s3.5-2.4 5-1M2 17c2.5-3 5-3 7.5 0S14.5 20 17 17" />],
   ['SMS Backup + WhatsApp', 'Net band ho to har 5 minute mein SMS se location; na jaye to WhatsApp fallback.', 'App', 'App: Trips > SMS card', <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12.5h5" /></>],
-  ['Bluetooth Radio Packet', 'Net/SMS band ho to sirf Bluetooth ON — location packet hawa mein, mesh relay 3 hops tak.', 'App', 'App: Trips > Radio Packet', <path d="M7 8l10 8-5 4V4l5 4L7 16" />],
-  ['Sound Beacon — Awaz se Location', '18–19 kHz awaz mein location speaker se doosre phone ke mic tak. Bina net, bina SIM.', 'App', 'App: Trips > Sound Beacon', <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M15 9a4.5 4.5 0 0 1 0 6M18 6a9 9 0 0 1 0 12" /></>],
+  ['Bluetooth Radio Packet (10–30 m)', 'Net/SMS band ho to sirf Bluetooth ON — location packet hawa mein, seedha 10–30 m tak, mesh relay 3 hops tak.', 'App', 'App: Trips > Radio Packet', <path d="M7 8l10 8-5 4V4l5 4L7 16" />],
+  ['Relay Packet — Doosra Phone Pohchaye', 'Net/balance khatam ho to qareebi PathMate phone aap ka band (encrypted) location packet apne net se family tak pohcha deta hai — live link par location aur family ko email. Relay phone location parh nahi sakta, aur ye sirf aap ke consent toggle ON honay par chalta hai.', 'Dono', 'App: Trips > Relay', <><circle cx="5" cy="12" r="2.4" /><circle cx="12" cy="6" r="2.4" /><circle cx="19" cy="12" r="2.4" /><path d="M7 10.5 10 7.5M14 7.5l3 3" /></>],
+  ['Sound Beacon — Awaz se Location (1–3 m)', '18–19 kHz awaz mein location speaker se doosre phone ke mic tak, sirf 1–3 m. Bina net, bina SIM. Sunne walay ke paas app na ho to woh browser mein /relay khol kar awaz sun sakta hai — location family tak pohch jayegi.', 'Dono', 'App: Trips > Sound Beacon · Website: /relay', <><path d="M11 5L6.5 9H3v6h3.5L11 19z" /><path d="M15 9a4.5 4.5 0 0 1 0 6M18 6a9 9 0 0 1 0 12" /></>],
   ['WiFi Direct Peer', 'Bina router, do phone seedha WiFi se jud kar location share karte hain.', 'App', 'App: Trips > WiFi Direct', <><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" /><circle cx="12" cy="19.4" r="1.3" fill="#FFC400" /></>],
-  ['QR Location', 'Screen par QR dikhao, doosra phone scan kare — offline location pin lag jayega.', 'App', 'App: Trips > QR Location', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><path d="M13.5 13.5h3v3h-3zM20.5 17.5v3h-3" /></>],
+  ['QR Location', 'Screen par QR dikhao, doosra phone scan kare — offline location pin lag jayega. QR mein /relay wala link ho to scan karne wala bina app, ek tap se location family tak bhej sakta hai.', 'Dono', 'App: Trips > QR Location · Website: /relay', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><path d="M13.5 13.5h3v3h-3zM20.5 17.5v3h-3" /></>],
   ['Rakshak Mode — Guardian Timer', 'Waqt par jawab na mile to khud SOS sab channels se. App band ho tab bhi alarm bajta hai.', 'App', 'App: Trips > Rakshak Mode', <><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z" /><path d="M12 8v4l2.5 2.5" /></>],
   ['Girna Detection + SOS', 'Phone gire to 10 second countdown, phir auto SOS. SOS button se radio + waves + SMS ek saath.', 'App', 'App: Trips > Girna Detection', <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.8v.4" /></>],
 ];
@@ -67,9 +68,10 @@ const CHANNELS = [
   ['Internet waves', 'Net ho to location har 30 second mein real-time family ke phone par.'],
   ['SMS backup', 'Net band ho jaye to har 5 minute mein SMS se location jati hai.'],
   ['WhatsApp', 'SMS bhi na jaye to ek tap par WhatsApp par location bhej dein.'],
-  ['Bluetooth radio packet', 'Sab band ho to sirf Bluetooth on rakho — location packet ban kar aas paas walon tak, SOS bhi isi se.'],
-  ['Awaz wala beacon', '18–19 kHz ultrasonic tone mein location speaker se doosre phone ke mic tak — bina net, bina SIM, kuch meters tak.'],
+  ['Bluetooth radio packet (BLE, 10–30 m)', 'Sab band ho to sirf Bluetooth on rakho — location packet ban kar 10–30 m ke andar aas paas walon tak, SOS bhi isi se.'],
+  ['Awaz wala beacon (Sound, 1–3 m)', '18–19 kHz ultrasonic tone mein location speaker se doosre phone ke mic tak — bina net, bina SIM, sirf 1–3 m tak.'],
   ['WiFi Direct peer', 'Net na ho to qareeb wala PathMate phone WiFi Direct se seedha peer ban kar packet aage pohchata hai.'],
+  ['Relay packet — doosra phone, us ka net', 'Aap ke paas net na ho to qareebi PathMate phone band packet le kar apne internet se family tak pohcha deta hai; family ko email aur live link par location milti hai. Relay phone packet khol nahi sakta.'],
 ];
 
 // Anookhi cheezein — jo aam map apps mein nahi milti. Har card ke saath
@@ -141,7 +143,7 @@ const STEPS = [
 // screen par hi samajh aa jaye ke PathMate kyun hai.
 const PSI = [
   ['Masla', 'Maps sab se chota rasta deta hai — aksar andheri, sunsaan gali se. Aur net/balance khatam ho to family se rabta hi toot jata hai.'],
-  ['Hal', 'PathMate raat ko roshni+bheer, din mein chaon wala rasta deta hai, aur location chhe raaston se bhejta hai — net, SMS, WhatsApp, Bluetooth, awaz, WiFi Direct.'],
+  ['Hal', 'PathMate raat ko roshni+bheer, din mein chaon wala rasta deta hai, aur location saat raaston se bhejta hai — net, SMS, WhatsApp, Bluetooth, awaz, WiFi Direct, aur relay phone.'],
   ['Asar', 'Paidal chalne wali larki, raat ki shift wala mazdoor, buzurg walid — safar mehfooz, aur ghar walay be-fikar, bina app install kiye.'],
 ];
 
@@ -151,6 +153,7 @@ const PRIVACY_QA = [
   ['Location kab share hoti hai?', 'Sirf jab aap khud tracking / GharWala Mode / live link ON karein. App kholne ya rasta dekhne se location kahin nahi jati. Band karte hi share session band, aur har link ki expiry hai (default 24 ghante, zyada se zyada 7 din) — us ke baad link khud mar jata hai.'],
   ['Location kis ko dikhti hai?', 'Sirf us ko jis ke paas aap ka 6-harf wala code / link hai. Viewer ko login nahi karna padta — ye jaan boojh kar hai, taake ammi bina app aur bina password ke location dekh saken. Is ka doosra rukh bhi saaf hai: code hi chaabi hai. Code leak ho gaya to location bhi leak — is liye code sirf family ko dein, aur shak ho to tracking band karke naya code banayein.'],
   ['Data kahan aur kis haal mein rehta hai?', 'Online channel par location hamare MongoDB database mein rehti hai taake live link chal sake. Imaandari se: ye end-to-end encrypted nahi hai — location database mein plaintext (lat/lng number) ki surat mein hai, jaise aam location apps mein hota hai. Password kabhi plaintext nahi rehta (bcrypt hash), OTP bhi hash ho kar rehta hai aur chand ghalat koshishon par khatam ho jata hai.'],
+  ['Relay phone meri location parh sakta hai?', 'Nahi. Relay packet family code se band (encrypted) hota hai aur relay phone ke paas code nahi hota — woh sirf band packet aage bhejta hai, location parh nahi sakta. Packet hamara server family code se khol kar live link par lagata hai aur family ko email karta hai, is liye server ke liye ye end-to-end encrypted nahi hai. Relay sirf tab chalta hai jab aap app mein consent toggle ON karein; toggle band ho to na aap ka packet relay hoga, na aap ka phone doosron ka packet aage bhejega.'],
   ['Offline packets kitne private hain?', 'SMS aap ke apne SIM se jata hai, carrier ke paas plaintext hota hai. Bluetooth radio packet, awaz wala beacon aur QR bhi encrypted nahi hain — qareeb khara koi PathMate receiver woh packet padh sakta hai. Ye feature qareeb walon tak madad pohchane ke liye hai, chhup kar baat karne ke liye nahi. Mic sirf awaz ka level (decibel) naapta hai, recording kabhi nahi hoti.'],
 ];
 
@@ -395,7 +398,7 @@ export default function HomePage() {
           no="▶"
           label="Video guide"
           title="2 minute mein PathMate"
-          lead="Tamam 20 features ek hi video mein — mehfooz rasta, family tracking, aur jab sab band ho jaye to location hawa mein. Play dabayein aur poora PathMate samajh jayein."
+          lead="Tamam 21 features ek hi video mein — mehfooz rasta, family tracking, aur jab sab band ho jaye to location hawa mein. Play dabayein aur poora PathMate samajh jayein."
         />
         <div className="pm-video-wrap">
           <video
@@ -436,6 +439,16 @@ export default function HomePage() {
           WiFi Direct pehle se hain. Mic sirf awaz ka level naapta hai, recording kabhi nahi hoti.
           Har feature ki had hum chupate nahi.
         </p>
+        <p className="pm-unique-note">
+          <strong>Imaandaar note — GPS aur bina net tracking:</strong> GPS sirf location{' '}
+          <strong>receive</strong> karta hai, khud kuch nahi bhejta. Is liye net band ho tab bhi
+          aap ko apni location milti rahegi aur download kiya hua Karachi offline map (website ke
+          Profile mein "Offline map download karein (Karachi)", zoom 12–15, 1,618 tiles) chalega —
+          magar family tak location tabhi jayegi jab koi raasta khula ho. Bina net ke family
+          tracking <strong>Android app mein SMS se</strong> hoti hai; website khud SMS nahi bhej
+          sakti. Qareebi raaston ki asal range bhi saaf hai: Sound Beacon <strong>1–3 m</strong>,
+          Bluetooth radio packet (BLE) <strong>10–30 m</strong>.
+        </p>
       </section>
 
       <section className="pm-section" id="features">
@@ -443,7 +456,7 @@ export default function HomePage() {
           no="02"
           label="Tamam features"
           title="Har feature, ek hi jagah — koi chhupa nahi"
-          lead="Neeche PathMate ke tamam 20 features cards mein hain. Har card par label hai ke feature App par hai, Website par hai, ya Dono par — aur app mein woh kahan milega. App ke andar bhi neeche Khasusiyat tab mein yehi cards hain, har card ka button seedha usi screen par le jata hai."
+          lead="Neeche PathMate ke tamam 21 features cards mein hain. Har card par label hai ke feature App par hai, Website par hai, ya Dono par — aur app mein woh kahan milega. App ke andar bhi neeche Khasusiyat tab mein yehi cards hain, har card ka button seedha usi screen par le jata hai."
         />
         <div className="pm-grid">
           {ALL_FEATURES.map(([title, text, where, appWhere, icon], i) => (
@@ -494,17 +507,27 @@ export default function HomePage() {
             par sab members ki live location ek map par, har ek ki battery, ETA aur SOS status ke saath.
           </p>
           <CodeOpener kind="circle" />
+          <div className="pm-public-link-box" style={{ marginBottom: 28 }}>
+            <div className="t">Web Relay — bina app, kisi ki madad karein</div>
+            <p style={{ color: 'var(--pm-muted)', lineHeight: 1.7, margin: '0 0 14px', fontSize: 15.5 }}>
+              Qareeb kharay shakhs ke phone se Sound Beacon (18–19 kHz awaz) baj raha ho,
+              ya un ke paas QR ho — aap ko app install nahi karna. Browser mein relay page
+              kholein, awaz sunein ya QR wala link kholein, aur ek tap se un ki location
+              un ki family tak pohcha dein.
+            </p>
+            <Link href="/relay" className="pm-btn pm-btn-yellow">Relay page kholein — /relay</Link>
+          </div>
           <Link href="/signup" className="pm-btn pm-btn-yellow">Apna live link banayein</Link>
         </div>
         <div className="pm-channels">
-          <h3>Location ke chhe raastay</h3>
+          <h3>Location ke saat raastay</h3>
           {CHANNELS.map(([t, d], i) => (
             <div className="pm-channel" key={t}>
               <span>{String(i + 1).padStart(2, '0')}</span>
               <div><strong>{t}</strong><p>{d}</p></div>
             </div>
           ))}
-          <p className="pm-channels-note">Jab sab band ho jaye — net, balance, signal — PathMate phir bhi bolta hai.</p>
+          <p className="pm-channels-note">GPS sirf receive karta hai, bhejta nahi — bina net family tracking Android app mein SMS se hoti hai, website se nahi. Sound 1–3 m, BLE 10–30 m: qareeb walon ke raastay hain, sheher bhar ke nahi.</p>
         </div>
       </section>
 
@@ -593,6 +616,7 @@ export default function HomePage() {
             <a href="/PathMate.apk" download>Android APK</a>
             <Link href="/login">Login</Link>
             <Link href="/signup">Signup</Link>
+            <Link href="/relay">Web Relay — bina app madad</Link>
           </nav>
           <nav className="pm-footer-links" aria-label="Sections">
             <span>Sections</span>
