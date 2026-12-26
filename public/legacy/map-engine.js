@@ -115,7 +115,16 @@ function PMMap(containerId,opts){
   this._ml=ml;
   ml.touchZoomRotate.enable();
   ml.dragPan.enable();
-  var self2=this;
+  var self2=this;var baseErrors=0,baseFellBack=false;
+  ml.on('error',function(e){
+    // v42: Google tiles fail hon to OSM fallback, map blank nahi.
+    if(e&&e.sourceId==='base'&&!baseFellBack&&++baseErrors>=3){
+      baseFellBack=true;var src=ml.getSource('base');
+      if(src&&src.setTiles)src.setTiles(['https://tile.openstreetmap.org/{z}/{x}/{y}.png']);
+      if(typeof window.toast==='function')
+        window.toast('Google map tiles load nahi hue — doosre map par switch kar diya');
+    }
+  });
   ml.on('load',function(){
     Object.keys(PIN_BG).forEach(function(t){
       try{if(!ml.hasImage('pin-'+t))ml.addImage('pin-'+t,pinImage(t),{pixelRatio:2})}catch(e){}
